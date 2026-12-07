@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星布谷地・種星人全能攻略手冊</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    // Tailwind Configuration with Cozy Celestial Palette
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Quicksand"', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#F7F3E9',
+              200: '#EDE5D5',
+            },
+            star: {
+              50: '#F3F1FF',
+              100: '#E5E0FF',
+              500: '#6C5CE7',
+              600: '#5848D6',
+              700: '#4536B8',
+            },
+            sage: {
+              50: '#F1F8F4',
+              100: '#DDF0E4',
+              500: '#3D9970',
+              600: '#2E7D5A',
+            },
+            night: {
+              900: '#131629',
+              800: '#1C203B',
+              700: '#262C4F',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 自定義細緻捲軸與隱藏橫向滾動條 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeSlideIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-cream-50 text-slate-800 dark:bg-night-900 dark:text-slate-100 min-h-screen transition-colors duration-300 antialiased selection:bg-star-500/20">
+
+  <!-- 頂部固定導覽列與全站搜尋 -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-cream-50/90 dark:bg-night-900/90 border-b border-cream-200 dark:border-night-700 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <!-- 品牌標題 -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-star-500 to-indigo-400 flex items-center justify-center text-white shadow-md shadow-star-500/20 shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+                星布谷地・種星人攻略手冊
+                <span class="hidden md:inline-flex items-center px-2 py-0.5 text-xs font-medium rounded-full bg-sage-100 text-sage-600 dark:bg-sage-600/20 dark:text-emerald-300">
+                  公測・沐雪季資料
+                </span>
+              </h1>
+              <p class="text-xs text-slate-500 dark:text-slate-400">每日清單 · 菜譜配方 · 星嶼採集 · 傢俬與友鄰好感 · 全途徑免費獎勵</p>
+            </div>
+          </div>
+
+          <!-- 行動版夜間模式按鈕 -->
+          <button id="themeToggleMobile" type="button" aria-label="切換星夜模式" class="sm:hidden p-2.5 rounded-xl bg-cream-100 dark:bg-night-800 text-slate-600 dark:text-amber-300 border border-cream-200 dark:border-night-700">
+            <span class="theme-icon">🌙</span>
+          </button>
+        </div>
+
+        <!-- 全站即時搜尋列 + 桌面版主題切換 -->
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <div class="relative flex-1 sm:w-72 md:w-80">
+            <input id="globalSearch" type="text" placeholder="全站速查：輸入食材、菜名、島嶼或友鄰..."
+              class="w-full pl-10 pr-9 py-2 text-sm rounded-xl bg-white dark:bg-night-800 border border-cream-200 dark:border-night-700 focus:outline-none focus:ring-2 focus:ring-star-500 text-slate-800 dark:text-slate-100 placeholder-slate-400 transition">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <button id="clearGlobalSearch" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">✕</button>
+            <!-- 全站搜尋浮動結果 -->
+            <div id="globalSearchDropdown" class="hidden absolute left-0 right-0 mt-2 bg-white dark:bg-night-800 rounded-2xl shadow-xl border border-cream-200 dark:border-night-700 max-h-96 overflow-y-auto z-50 p-2"></div>
+          </div>
+
+          <button id="themeToggleDesktop" type="button" title="切換星夜模式" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 dark:bg-night-800 dark:hover:bg-night-700 text-sm font-medium text-slate-700 dark:text-amber-300 border border-cream-200 dark:border-night-700 transition shrink-0">
+            <span class="theme-icon">🌙</span>
+            <span class="hidden md:inline theme-label">星夜模式</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 主分類分頁導覽 -->
+      <nav id="mainTabs" class="flex items-center gap-1.5 sm:gap-2 mt-3 overflow-x-auto no-scrollbar pb-1" role="tablist">
+        <!-- 由 JS 動態渲染分頁按鈕 -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主要內容容器 -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 pb-20">
+    <!-- ==================== 分頁 1：每日必做與任務清單 ==================== -->
+    <section id="tab-daily" class="tab-panel animate-fade-in space-y-6">
+      <!-- 頂部進度總覽卡片 -->
+      <div class="bg-gradient-to-br from-star-500 to-indigo-600 dark:from-star-700 dark:to-indigo-900 rounded-3xl p-5 sm:p-6 text-white shadow-lg shadow-star-500/15">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-medium mb-2">
+              ⏰ 每日換日時間：早上 06:00 (GMT+8)
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold">今日種星日常檢查清單</h2>
+            <p class="text-sm text-indigo-100 mt-1">先做「不耗體力」的流星、商店、聊天與種植確認，再做敲樹、挖礦、釣魚與趕海！</p>
+          </div>
+          <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-4 min-w-[220px]">
+            <div class="flex items-center justify-between text-sm mb-1.5">
+              <span>今日完成進度</span>
+              <span id="dailyProgressText" class="font-bold">0 / 0</span>
+            </div>
+            <div class="w-full h-2.5 bg-black/20 rounded-full overflow-hidden">
+              <div id="dailyProgressBar" class="h-full bg-amber-300 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <button id="resetDailyBtn" type="button" class="mt-3 w-full py-1.5 px-3 text-xs font-medium rounded-xl bg-white/20 hover:bg-white/30 transition">
+              🔄 重置今日勾選狀態
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 每日待辦清單格線 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold flex items-center gap-2">📋 每日必做與任務來源</h3>
+            <span class="text-xs text-slate-500 dark:text-slate-400">點擊卡片即可打勾（會自動儲存）</span>
+          </div>
+          <div id="dailyChecklistContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- JS 動態渲染 -->
+          </div>
+        </div>
+
+        <!-- 右側：貨幣系統與開荒必看重點 -->
+        <div class="space-y-4">
+          <div class="bg-white dark:bg-night-800 rounded-2xl p-5 border border-cream-200 dark:border-night-700 shadow-sm">
+            <h3 class="text-base font-bold mb-3 flex items-center gap-2">💰 遊戲內所有貨幣與用途</h3>
+            <div class="space-y-2.5 text-sm">
+              <div class="p-2.5 rounded-xl bg-cream-50 dark:bg-night-700/60 flex justify-between items-start gap-2">
+                <div><span class="font-bold text-amber-600 dark:text-amber-400">碎錢</span><p class="text-xs text-slate-500 dark:text-slate-400">種菜做料理賣、釣魚趕海、賣重複低星蟲</p></div>
+                <span class="text-xs px-2 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 shrink-0">基礎交易/格連</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-cream-50 dark:bg-night-700/60 flex justify-between items-start gap-2">
+                <div><span class="font-bold text-star-600 dark:text-indigo-300">足跡 / 奇蹟足跡</span><p class="text-xs text-slate-500 dark:text-slate-400">絡米足跡圈、日常互動與友鄰委託</p></div>
+                <span class="text-xs px-2 py-0.5 rounded-lg bg-star-100 dark:bg-star-700/40 text-star-700 dark:text-indigo-200 shrink-0">換友鄰印象獎勵</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-cream-50 dark:bg-night-700/60 flex justify-between items-start gap-2">
+                <div><span class="font-bold text-pink-600 dark:text-pink-300">果凍</span><p class="text-xs text-slate-500 dark:text-slate-400">星空街市小遊戲產出</p></div>
+                <span class="text-xs px-2 py-0.5 rounded-lg bg-pink-100 dark:bg-pink-900/40 text-pink-700 dark:text-pink-200 shrink-0">換服飾/傢俬/抽券</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-cream-50 dark:bg-night-700/60 flex justify-between items-start gap-2">
+                <div><span class="font-bold text-emerald-600 dark:text-emerald-300">萬象禮券</span><p class="text-xs text-slate-500 dark:text-slate-400">捐贈新生物給墨爾斯博士＆萬象收藏里程碑</p></div>
+                <span class="text-xs px-2 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-200 shrink-0">萬象館兌換獎勵</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-cream-50 dark:bg-night-700/60 flex justify-between items-start gap-2">
+                <div><span class="font-bold text-sky-600 dark:text-sky-300">冰晶（沐雪季）</span><p class="text-xs text-slate-500 dark:text-slate-400">冬季每日清掃小雪堆獲得</p></div>
+                <span class="text-xs px-2 py-0.5 rounded-lg bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-200 shrink-0">換冬季限定傢俬</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-cream-50 dark:bg-night-700/60 flex justify-between items-start gap-2">
+                <div><span class="font-bold text-purple-600 dark:text-purple-300">露芽</span><p class="text-xs text-slate-500 dark:text-slate-400">星嶼採集、萬象收藏、主線與活動任務</p></div>
+                <span class="text-xs px-2 py-0.5 rounded-lg bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-200 shrink-0">星海喚舟抽池</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-amber-50 dark:bg-amber-950/30 rounded-2xl p-5 border border-amber-200 dark:border-amber-800/60">
+            <h3 class="text-base font-bold text-amber-900 dark:text-amber-200 mb-2">⚠️ 每日囤貨與避雷小提醒</h3>
+            <ul class="text-xs sm:text-sm text-amber-800 dark:text-amber-200/90 space-y-2 list-disc pl-4">
+              <li><strong>絕對不要全賣掉：</strong>樹膠、原木、石料、礦石、<strong>雜草（至少留 50~80 個，生長屬性＆送綿朵莉必備）</strong>。</li>
+              <li><strong>新魚新蟲先捐博士：</strong>二三星或首次捕獲的生物，賣給格連前先交給萬象館的墨爾斯換「萬象禮券」。</li>
+              <li><strong>露卡樹等級優先：</strong>每天先確保露卡樹升級進度，避免隔日被卡田地數量上限。</li>
+              <li><strong>絡米足跡圈：</strong>沒有死板固定目標，只要照自己節奏採集、社交、料理就能一圈一圈累積獎勵；連續 3 天沒開手冊還會觸發「回歸足跡」拿額外種子！</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 2：菜譜配方大全 ==================== -->
+    <section id="tab-recipes" class="tab-panel hidden animate-fade-in space-y-5">
+      <div class="bg-white dark:bg-night-800 rounded-3xl p-5 border border-cream-200 dark:border-night-700 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold flex items-center gap-2">🍳 全等級菜譜配方大全（日常委託・外賣訂單・宴客菜）</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              探索配方<strong>不會消耗食材</strong>！做對組合即可自動解鎖圖鑑；紫／金色變異食材留做高階招牌與宴客菜，收益更高。
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-full bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300 font-medium">🍲 煮鍋：湯羹/粥/主食</span>
+            <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300 font-medium">🔥 烤箱：烤物/蛋糕/披薩</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 font-medium">🍹 榨汁機：果茶/奶飲</span>
+          </div>
+        </div>
+
+        <!-- 篩選控制列 -->
+        <div class="flex flex-col lg:flex-row gap-3 pt-2 border-t border-cream-100 dark:border-night-700">
+          <div class="relative flex-1">
+            <input id="recipeSearch" type="text" placeholder="搜尋菜名或所需食材（例如：番茄、龍蝦、竹筍、小麥、蘋果...）"
+              class="w-full pl-9 pr-4 py-2.5 text-sm rounded-xl bg-cream-50 dark:bg-night-900 border border-cream-200 dark:border-night-700 focus:outline-none focus:ring-2 focus:ring-star-500">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <select id="recipeToolFilter" class="px-3 py-2 text-sm rounded-xl bg-cream-50 dark:bg-night-900 border border-cream-200 dark:border-night-700 focus:outline-none focus:ring-2 focus:ring-star-500">
+              <option value="ALL">全部廚具</option>
+              <option value="煮鍋">🍲 煮鍋</option>
+              <option value="烤箱">🔥 烤箱</option>
+              <option value="榨汁機">🍹 榨汁機</option>
+            </select>
+
+            <select id="recipeLevelFilter" class="px-3 py-2 text-sm rounded-xl bg-cream-50 dark:bg-night-900 border border-cream-200 dark:border-night-700 focus:outline-none focus:ring-2 focus:ring-star-500">
+              <option value="ALL">全部等級（1~9級＋宴客）</option>
+              <option value="1">1 級菜譜</option>
+              <option value="2">2 級菜譜</option>
+              <option value="3">3 級菜譜</option>
+              <option value="4">4 級菜譜</option>
+              <option value="5">5 級菜譜</option>
+              <option value="6">6 級菜譜</option>
+              <option value="7">7 級菜譜</option>
+              <option value="8">8 級菜譜</option>
+              <option value="9">9 級菜譜</option>
+              <option value="宴客">✨ 宴客／特殊秘製</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+          <span id="recipeCountLabel">顯示全部菜譜</span>
+          <span>💡 點擊任一食材標籤可直接前往「材料與星嶼」查採集點</span>
+        </div>
+      </div>
+
+      <!-- 菜譜卡片列表 -->
+      <div id="recipeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- JS 動態渲染 -->
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 3：材料採集與星嶼地圖 ==================== -->
+    <section id="tab-materials" class="tab-panel hidden animate-fade-in space-y-6">
+      <!-- 區塊 A：各類基礎材料與食材來源總覽 -->
+      <div class="bg-white dark:bg-night-800 rounded-3xl p-5 border border-cream-200 dark:border-night-700 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-xl font-bold">🌿 基礎食材、17 類作物與建造材料去哪找？</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">涵蓋日常任務、烹飪、傢俬製作最常缺的材料來源與種植異變技巧。</p>
+          </div>
+        </div>
+        <div id="materialCategoryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- JS 動態渲染 -->
+        </div>
+      </div>
+
+      <!-- 區塊 B：星海旅行・星嶼產出速查 -->
+      <div class="bg-white dark:bg-night-800 rounded-3xl p-5 border border-cream-200 dark:border-night-700 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold flex items-center gap-2">🚀 星海旅行・星嶼產出速查表</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              每日記得在<strong>洛米電視購</strong>買「星錨」出發！各區通用產出：露芽、樹膠、漂流流星。每個星球帶走植被有上限，挑好再挖！
+            </p>
+          </div>
+        </div>
+
+        <!-- 星區篩選與材料搜尋 -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <input id="islandSearch" type="text" placeholder="搜尋想要的樹、花、果實或島名（例：龍血樹、迎客松、藍莓、大蒜、竹筍、火龍果...）"
+              class="w-full pl-9 pr-4 py-2.5 text-sm rounded-xl bg-cream-50 dark:bg-night-900 border border-cream-200 dark:border-night-700 focus:outline-none focus:ring-2 focus:ring-star-500">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">🏝️</span>
+          </div>
+          <div id="islandRegionButtons" class="flex flex-wrap gap-1.5">
+            <!-- JS 動態渲染星區篩選按鈕 -->
+          </div>
+        </div>
+
+        <!-- 快捷材料關鍵字按鈕 -->
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-slate-500 dark:text-slate-400">常找熱門材料：</span>
+          <button type="button" class="quick-island-tag px-2.5 py-1 rounded-full bg-cream-100 hover:bg-star-100 dark:bg-night-700 dark:hover:bg-star-700/50 transition" data-term="龍血樹">龍血樹</button>
+          <button type="button" class="quick-island-tag px-2.5 py-1 rounded-full bg-cream-100 hover:bg-star-100 dark:bg-night-700 dark:hover:bg-star-700/50 transition" data-term="迎客松">迎客松</button>
+          <button type="button" class="quick-island-tag px-2.5 py-1 rounded-full bg-cream-100 hover:bg-star-100 dark:bg-night-700 dark:hover:bg-star-700/50 transition" data-term="銀杏樹">銀杏樹</button>
+          <button type="button" class="quick-island-tag px-2.5 py-1 rounded-full bg-cream-100 hover:bg-star-100 dark:bg-night-700 dark:hover:bg-star-700/50 transition" data-term="竹筍">竹筍/竹子</button>
+          <button type="button" class="quick-island-tag px-2.5 py-1 rounded-full bg-cream-100 hover:bg-star-100 dark:bg-night-700 dark:hover:bg-star-700/50 transition" data-term="大蒜">大蒜</button>
+          <button type="button" class="quick-island-tag px-2.5 py-1 rounded-full bg-cream-100 hover:bg-star-100 dark:bg-night-700 dark:hover:bg-star-700/50 transition" data-term="藍莓">藍莓</button>
+          <button type="button" class="quick-island-tag px-2.5 py-1 rounded-full bg-cream-100 hover:bg-star-100 dark:bg-night-700 dark:hover:bg-star-700/50 transition" data-term="火龍果">火龍果</button>
+          <button type="button" class="quick-island-tag px-2.5 py-1 rounded-full bg-cream-100 hover:bg-star-100 dark:bg-night-700 dark:hover:bg-star-700/50 transition" data-term="仙人掌果">仙人掌果</button>
+          <button type="button" class="quick-island-tag px-2.5 py-1 rounded-full bg-cream-100 hover:bg-star-100 dark:bg-night-700 dark:hover:bg-star-700/50 transition" data-term="牛油果">牛油果</button>
+        </div>
+
+        <div id="islandGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- JS 動態渲染 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 4：傢俬、創想卡與露卡果實 ==================== -->
+    <section id="tab-furniture" class="tab-panel hidden animate-fade-in space-y-6">
+      <!-- 傢俬與創想卡獲取全途徑 -->
+      <div class="bg-white dark:bg-night-800 rounded-3xl p-5 border border-cream-200 dark:border-night-700 shadow-sm space-y-4">
+        <div>
+          <h2 class="text-xl font-bold flex items-center gap-2">🛋️ 傢俬、創想卡（藍圖）＆ 服飾全獲取途徑</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+            遊戲目前收錄超過 1,100 件傢俬與 870 件服飾，絕大部分皆可透過日常探索、商店、小遊戲與友鄰免費取得！
+          </p>
+        </div>
+        <div id="furnitureSourcesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- JS 動態渲染 -->
+        </div>
+      </div>
+
+      <!-- 露卡果實（星球地貌／天空／河流裝飾）速查表 -->
+      <div class="bg-white dark:bg-night-800 rounded-3xl p-5 border border-cream-200 dark:border-night-700 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold flex items-center gap-2">🌳 露卡果實（星球外觀裝飾）解鎖速查表</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              改變星球草地、天空、河流、山崖、海浪與沙灘的夢幻外觀！可透過露卡樹成長或友鄰 8 級印象兌換。
+            </p>
+          </div>
+          <select id="lukaCategoryFilter" class="px-3 py-2 text-sm rounded-xl bg-cream-50 dark:bg-night-900 border border-cream-200 dark:border-night-700">
+            <option value="ALL">全部外觀分類</option>
+            <option value="草地">🌱 草地</option>
+            <option value="天空">🌌 天空</option>
+            <option value="河流">🏞️ 河流</option>
+            <option value="山崖">⛰️ 山崖</option>
+            <option value="沙灘">🏖️ 沙灘</option>
+            <option value="礁石">🪨 礁石</option>
+            <option value="海浪">🌊 海浪</option>
+            <option value="晝夜與其他">✨ 晝夜與其他</option>
+          </select>
+        </div>
+        <div id="lukaFruitsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- JS 動態渲染 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 5：友鄰好感與送禮一圖流 ==================== -->
+    <section id="tab-villagers" class="tab-panel hidden animate-fade-in space-y-5">
+      <!-- 好感機制重點說明 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-gradient-to-br from-rose-50 to-orange-50 dark:from-rose-950/30 dark:to-orange-950/20 rounded-3xl p-5 border border-rose-200/70 dark:border-rose-800/50">
+          <h2 class="text-xl font-bold text-rose-900 dark:text-rose-200 mb-2">💝 友鄰好感度核心機制與衝等技巧</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+            <div class="bg-white/80 dark:bg-night-800/80 p-3 rounded-2xl">
+              <div class="font-bold text-rose-600 dark:text-rose-300 mb-1">1. 每日三大固定來源（每日首次有效）</div>
+              <p><strong>閒聊＋送禮＋完成委託</strong>。每天閒聊一次＋完成委託可穩拿固定好感，聊天中<strong>藍色高亮詞彙</strong>就是對方喜好的線索！</p>
+            </div>
+            <div class="bg-white/80 dark:bg-night-800/80 p-3 rounded-2xl">
+              <div class="font-bold text-rose-600 dark:text-rose-300 mb-1">2. 自製加成 ＋ 送錯不扣好感</div>
+              <p>贈送<strong>自製料理或手作物件有 +50% 好感加成</strong>！如果不小心送到討厭物品會直接退回，不會倒扣好感（部分委託/對話提示除外），放心送禮。</p>
+            </div>
+            <div class="bg-white/80 dark:bg-night-800/80 p-3 rounded-2xl">
+              <div class="font-bold text-rose-600 dark:text-rose-300 mb-1">3. 零成本開荒送禮神技</div>
+              <p><strong>綿朵莉最愛「雜草」</strong>，在地上隨手拔就能零成本拉滿好感！其他角色前期可先順手撿木頭／石頭或對應星系特產水果送。</p>
+            </div>
+            <div class="bg-white/80 dark:bg-night-800/80 p-3 rounded-2xl">
+              <div class="font-bold text-rose-600 dark:text-rose-300 mb-1">4. 親密度 1~8 級＆兩種羈絆</div>
+              <p>親密度逐級解鎖：聯絡→入住→合影→協助→米友家裝→邀約→專屬設施與菜譜／創想卡。編入隊伍即生效「同行羈絆」，定居＋餵阿奇寶到 6 級觸發全島「星球羈絆」。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 篩選區 -->
+        <div class="bg-white dark:bg-night-800 rounded-3xl p-5 border border-cream-200 dark:border-night-700 flex flex-col justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-base mb-2">🔍 篩選友鄰或反查禮物</h3>
+            <input id="villagerSearch" type="text" placeholder="輸入友鄰名或道具（例：雜草、蘋果、獨角仙、浴缸...）"
+              class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-cream-50 dark:bg-night-900 border border-cream-200 dark:border-night-700 focus:outline-none focus:ring-2 focus:ring-star-500">
+          </div>
+          <div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mb-1.5">依所屬星系篩選：</div>
+            <div id="villagerGalaxyBtns" class="flex flex-wrap gap-1.5">
+              <!-- JS 渲染 -->
+            </div>
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 bg-cream-50 dark:bg-night-900 p-2.5 rounded-xl">
+            💡 <strong>星灣友鄰印象：</strong>累計足跡（常駐友鄰 8 級約 3000 足跡；沐雪季友鄰約 440 奇蹟足跡）可兌換專屬服裝、傢俬與露卡果實！
+          </div>
+        </div>
+      </div>
+
+      <!-- 友鄰卡片列表 -->
+      <div id="villagerGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- JS 動態渲染 -->
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 6：全遊玩途徑獎勵總覽 ==================== -->
+    <section id="tab-rewards" class="tab-panel hidden animate-fade-in space-y-6">
+      <div class="bg-gradient-to-r from-emerald-500 to-teal-600 dark:from-emerald-700 dark:to-teal-900 rounded-3xl p-5 sm:p-6 text-white shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold">🎁 全遊玩途徑獎勵總表＆進度追蹤</h2>
+            <p class="text-sm text-emerald-50 mt-1">
+              不課金也能拿滿的常駐系統、開服活動、沐雪季限定與里程碑獎勵全部整理在這裡！可點擊核取方塊記錄你的領取進度。
+            </p>
+          </div>
+          <div class="bg-white/15 backdrop-blur-sm rounded-2xl px-4 py-3 text-center shrink-0">
+            <div class="text-xs text-emerald-100">已追蹤完成項目</div>
+            <div id="rewardProgressText" class="text-2xl font-bold mt-0.5">0 / 0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 獎勵途徑分類篩選 -->
+      <div id="rewardCategoryTabs" class="flex flex-wrap gap-2">
+        <!-- JS 渲染 -->
+      </div>
+
+      <!-- 獎勵卡片列表 -->
+      <div id="rewardGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- JS 動態渲染 -->
+      </div>
+    </section>
+  </main>
+
+  <!-- 輕量提示 Toast（絕不使用 alert） -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 完整資料庫 (整理自 2026 年 12 月公測／沐雪季版本資料)
+    // =========================================================================
+
+    const TABS = [
+      { id: 'daily', label: '每日任務清單', icon: '📅' },
+      { id: 'recipes', label: '菜譜配方大全', icon: '🍳' },
+      { id: 'materials', label: '材料與星嶼地圖', icon: '🏝️' },
+      { id: 'furniture', label: '傢俬與露卡果實', icon: '🛋️' },
+      { id: 'villagers', label: '友鄰好感送禮', icon: '💝' },
+      { id: 'rewards', label: '全遊玩途徑獎勵', icon: '🎁' },
+    ];
+
+    // 每日任務與必做清單
+    const DAILY_TASKS = [
+      {
+        id: 'd_meteor',
+        title: '捕捉飛流星（每日 3 顆）',
+        tag: '不耗體力',
+        tagColor: 'emerald',
+        reward: '創想卡、傢俬、菜譜、碎石',
+        desc: '天空每天固定刷新 3 顆飛流星，捕捉後直接開出稀有傢俬藍圖與新菜譜，每日性價比最高！'
+      },
+      {
+        id: 'd_snow',
+        title: '清掃小雪堆（沐雪季冬季限定）',
+        tag: '季節限定',
+        tagColor: 'sky',
+        reward: '冰晶 → 兌換冬季限定傢俬',
+        desc: '沐雪季期間每天在星球上刷新小雪堆，清掃累積冰晶即可免費搬空冬季主題限定傢俬。'
+      },
+      {
+        id: 'd_ground_meteor',
+        title: '撿取沙灘地流星＆趕海繞場一周',
+        tag: '刷圖鑑',
+        tagColor: 'indigo',
+        reward: '地流星、貝殼、蟹、蝦、新魚種',
+        desc: '上線後沿沙灘與河流跑一圈，除了撿地流星與貝殼賣錢賺露卡，還能提高刷新稀有巨大魚影與新物種的機率。'
+      },
+      {
+        id: 'd_shop_glenn',
+        title: '逛格連商店＆好友串門買貨',
+        tag: '每日刷新',
+        tagColor: 'amber',
+        reward: '基礎創想卡、傢俬、服裝、高價賣作物',
+        desc: '查看每日商品刷新與作物波動高價；還可拜訪星空過客／好友的格連商店購買對方島上的特色雜物與種子。'
+      },
+      {
+        id: 'd_lomi_tv',
+        title: '洛米電視購（必買星錨！）',
+        tag: '每日必買',
+        tagColor: 'purple',
+        reward: '星錨（星海旅行門票）＆特選商品',
+        desc: '每天刷新商品，優先把「星錨」買齊，才能持續搭車前往星海各星嶼採集限定樹種與隱藏藍圖。'
+      },
+      {
+        id: 'd_villager_daily',
+        title: '友鄰每日互動（閒聊＋送禮＋委託）',
+        tag: '好感必做',
+        tagColor: 'rose',
+        reward: '好感度、足跡、友鄰回禮、專屬菜譜/創想卡',
+        desc: '三項行為皆為「每日首次有效」，無法跨日累計。送自製料理/手作物件享 +50% 好感加成！'
+      },
+      {
+        id: 'd_luka_tree',
+        title: '澆灌露卡樹＆處理農田/花卉',
+        tag: '核心成長',
+        tagColor: 'emerald',
+        reward: '擴大農田上限、解鎖建築、露卡果實',
+        desc: '優先升級露卡樹以解鎖更多耕地；種花採 6 格交叉排列刷異色花，農作物間隔種植刷「豐碩／異變／果王」。'
+      },
+      {
+        id: 'd_stones',
+        title: '敲石頭（每日刷新 3 顆）',
+        tag: '耗體力',
+        tagColor: 'slate',
+        reward: '石料、礦石（傢俬框架剛需）',
+        desc: '每天固定刷新 3 顆石頭，前期建築與工作台製作大量傢俬時非常缺石料，建議天天敲光。'
+      },
+      {
+        id: 'd_trees',
+        title: '敲擊重要樹木（龍血木/迎客松/銀杏樹）',
+        tag: '耗體力',
+        tagColor: 'slate',
+        reward: '各類原木、樹膠（任務與建造剛需）',
+        desc: '優先敲稀有與任務常需木材；若島上還沒種，記得從星海星嶼挖回移植並留 2~3 格間距。'
+      },
+      {
+        id: 'd_footprints',
+        title: '推進絡米足跡圈＆捐贈萬象館',
+        tag: '循環獎勵',
+        tagColor: 'indigo',
+        reward: '足跡點數、萬象禮券、露芽',
+        desc: '自由遊玩推進足跡圈拿點數；抓到尚未捐贈的魚／蟲／海岸生物，先交給墨爾斯博士換萬象禮券再賣格連！'
+      }
+    ];
+
+    // 完整菜譜資料庫 (1~9級 + 宴客/秘製)
+    const RECIPES = [
+      // 一級菜譜
+      { name: '馥郁瓜果茶', lv: '1', tool: '煮鍋', stamina: '+30', ingredients: ['水果', '水果'], note: '大類匹配即可，開荒刷熟練度首選' },
+      { name: '和煦花果茶', lv: '1', tool: '煮鍋', stamina: '+30', ingredients: ['鮮花', '鮮花'], note: '也可用 水果＋鮮花' },
+      { name: '菌菇湯', lv: '1', tool: '煮鍋', stamina: '+30', ingredients: ['蘑菇', '蘑菇'], note: '低成本回體力湯品' },
+      { name: '時魚湯', lv: '1', tool: '煮鍋', stamina: '+30', ingredients: ['魚類', '魚類'], note: '前期釣魚賣料理賺碎錢好幫手' },
+
+      // 二級菜譜
+      { name: '炒蟹貝', lv: '2', tool: '煮鍋', stamina: '+45', ingredients: ['蟹類', '貝類'], note: '趕海必備配方' },
+      { name: '靚仔魚蝦湯', lv: '2', tool: '煮鍋', stamina: '+40', ingredients: ['海魚', '蝦類'], note: '需使用海魚而非淡水魚' },
+      { name: '菌菇鮮魚羹', lv: '2', tool: '煮鍋', stamina: '+40', ingredients: ['蘑菇', '魚類'], note: '日常委託常客' },
+      { name: '海鮮粥', lv: '2', tool: '煮鍋', stamina: '+45', ingredients: ['海鮮', '穀物'], note: '穀物可用稻米或小麥' },
+      { name: '海膽龍蝦湯', lv: '2', tool: '煮鍋', stamina: '+40', ingredients: ['海膽', '龍蝦'], note: '高價值海味湯品' },
+      { name: '蒸海鮮', lv: '2', tool: '煮鍋', stamina: '+45', ingredients: ['海鮮', '海鮮'], note: '任意兩種海鮮皆可' },
+      { name: '湯汁番茄魚', lv: '2', tool: '煮鍋', stamina: '+45', ingredients: ['番茄', '淡水魚'], note: '注意魚類限定「淡水魚」' },
+      { name: '穀物粥', lv: '2', tool: '煮鍋', stamina: '+40', ingredients: ['穀物', '穀物'], note: '小麥或稻米任意搭配' },
+
+      // 三級菜譜
+      { name: '炒鮮蔬', lv: '3', tool: '煮鍋', stamina: '+40', ingredients: ['蔬菜', '蔬菜'], note: '兩份任意蔬菜即可' },
+      { name: '番茄龍蝦湯', lv: '3', tool: '煮鍋', stamina: '+40', ingredients: ['番茄', '龍蝦'], note: '種植＋趕海組合' },
+      { name: '鄉野粥', lv: '3', tool: '煮鍋', stamina: '+40', ingredients: ['蔬菜', '穀物'], note: '穩定回體主食' },
+      { name: '拾貝粥', lv: '3', tool: '煮鍋', stamina: '+40', ingredients: ['貝類', '穀物'], note: '海灘撿貝即可製作' },
+      { name: '暖暖陽湯麵', lv: '3', tool: '煮鍋', stamina: '+40', ingredients: ['小麥', '小麥'], note: '純小麥配方' },
+      { name: '鄉蔬小麥麵', lv: '3', tool: '煮鍋', stamina: '+40', ingredients: ['小麥', '蔬菜'], note: '田園日常餐' },
+      { name: '果香壺魚', lv: '3', tool: '煮鍋', stamina: '+70', ingredients: ['魚類', '水果'], note: '3 級高體力回復料理！' },
+      { name: '海鮮大鋪麵', lv: '3', tool: '煮鍋', stamina: '+70', ingredients: ['海鮮', '小麥'], note: '3 級高體力回復料理！' },
+      { name: '絢爛果汁', lv: '3', tool: '榨汁機', stamina: '+30', ingredients: ['水果', '水果'], note: '需解鎖榨汁機' },
+      { name: '恬恬莓米釀', lv: '3', tool: '榨汁機', stamina: '+35', ingredients: ['水果', '穀物'], note: '飲品類委託常用' },
+      { name: '青蔬果汁', lv: '3', tool: '榨汁機', stamina: '+35', ingredients: ['水果', '蔬菜'], note: '健康蔬果飲' },
+      { name: '甘蔬米酪', lv: '3', tool: '榨汁機', stamina: '+35', ingredients: ['稻米', '蔬菜'], note: '指定使用稻米' },
+
+      // 四級菜譜
+      { name: '胡蘿蔔燉肉', lv: '4', tool: '煮鍋', stamina: '+50', ingredients: ['胡蘿蔔', '肉'], note: '燉菜類，哈佩諾/熱貝爾喜歡' },
+      { name: '沁涼水果麵', lv: '4', tool: '煮鍋', stamina: '+50', ingredients: ['小麥', '水果'], note: '含水果，蠻蠻/緹卡喜歡' },
+      { name: '四時蔬果湯', lv: '4', tool: '煮鍋', stamina: '+50', ingredients: ['水果', '蔬菜'], note: '素食湯品' },
+      { name: '綿綿麥奶', lv: '4', tool: '榨汁機', stamina: '+50', ingredients: ['小麥', '奶'], note: '溫潤飲品' },
+      { name: '果酥烤魚', lv: '4', tool: '烤箱', stamina: '+45', ingredients: ['水果', '海魚'], note: '燒烤類，多杰朗喜歡' },
+      { name: '菠蘿烤魚串', lv: '4', tool: '烤箱', stamina: '+45', ingredients: ['魚類', '菠蘿'], note: '勿送給討厭菠蘿的幻雪' },
+      { name: '魚香焗飯', lv: '4', tool: '烤箱', stamina: '+45', ingredients: ['魚類', '穀物'], note: '烤箱主食' },
+      { name: '蔬風烤魚', lv: '4', tool: '烤箱', stamina: '+45', ingredients: ['淡水魚', '蔬菜'], note: '限定淡水魚' },
+      { name: '熾汁多果烤串', lv: '4', tool: '烤箱', stamina: '+30', ingredients: ['水果', '水果'], note: '烤箱入門菜' },
+      { name: '蘑菇果蔬烤串', lv: '4', tool: '烤箱', stamina: '+40', ingredients: ['蘑菇', '蔬菜'], note: '素食燒烤' },
+      { name: '麥烘蛋糕', lv: '4', tool: '烤箱', stamina: '+35', ingredients: ['穀物', '蛋'], note: '甜點類，鶴玉喜歡' },
+      { name: '烤米布丁', lv: '4', tool: '烤箱', stamina: '+35', ingredients: ['稻米', '稻米'], note: '純稻米甜點' },
+      { name: '海鮮燴飯', lv: '4', tool: '烤箱', stamina: '+70', ingredients: ['海鮮', '穀物'], note: '4 級高體力回復烤箱菜' },
+
+      // 五級菜譜
+      { name: '晶彩蒸魚飯', lv: '5', tool: '煮鍋', stamina: '+90', ingredients: ['淡水魚', '稻米', '蔬菜'], note: '5 級高回體主食' },
+      { name: '握魚大手卷', lv: '5', tool: '煮鍋', stamina: '+90', ingredients: ['稻米', '海魚', '蔬菜'], note: '需使用海魚' },
+      { name: '魚蔬大拉麵', lv: '5', tool: '煮鍋', stamina: '+90', ingredients: ['小麥', '蔬菜', '魚類'], note: '體力回復極高' },
+      { name: '裹裹蝦炸魚', lv: '5', tool: '煮鍋', stamina: '+80', ingredients: ['蝦類', '魚類', '穀物'], note: '海味主食' },
+      { name: '禾夏米麥奶', lv: '5', tool: '榨汁機', stamina: '+45', ingredients: ['小麥', '稻米', '奶'], note: '禾夏特色飲品' },
+      { name: '多彩萃蔬汁', lv: '5', tool: '榨汁機', stamina: '+50', ingredients: ['紅色水果', '綠色水果', '黃色水果'], note: '紅、綠、黃三色水果各 1' },
+      { name: '漫香果麥奶', lv: '5', tool: '榨汁機', stamina: '+60', ingredients: ['水果', '小麥', '奶'], note: '高回體飲品' },
+      { name: '珍蔬麥飲', lv: '5', tool: '榨汁機', stamina: '+70', ingredients: ['蔬菜', '小麥', '小麥'], note: '榨汁機高回體首選' },
+      { name: '香米糕', lv: '5', tool: '烤箱', stamina: '+50', ingredients: ['穀物', '稻米', '奶'], note: '甜點好物' },
+      { name: '番茄炸魚披薩', lv: '5', tool: '烤箱', stamina: '+60', ingredients: ['番茄', '魚類', '小麥'], note: '含番茄，綿朵莉也吃（但忌魚注意！）' },
+      { name: '炙魚烤蝦貝', lv: '5', tool: '烤箱', stamina: '+80', ingredients: ['海魚', '蝦類', '貝類'], note: '全海鮮燒烤大餐' },
+      { name: '海岸風情烤串', lv: '5', tool: '烤箱', stamina: '+70', ingredients: ['海鮮', '水果', '肉'], note: '多杰朗高好感燒烤' },
+
+      // 六級菜譜
+      { name: '花香蜜瓜派', lv: '6', tool: '煮鍋', stamina: '+70', ingredients: ['甜瓜', '小麥', '鮮花'], note: '需種植甜瓜' },
+      { name: '滿滿大燴菜', lv: '6', tool: '煮鍋', stamina: '+70', ingredients: ['玉米', '蘑菇', '蔬菜'], note: '使用紫色玉米可出招牌版本' },
+      { name: '鮮篤魚湯', lv: '6', tool: '煮鍋', stamina: '+80', ingredients: ['魚類', '蔬菜', '竹筍'], note: '竹筍於禾夏星嶼竹林採集' },
+      { name: '珍蟹醃篤湯', lv: '6', tool: '煮鍋', stamina: '+80', ingredients: ['蟹類', '竹筍', '竹筍'], note: '雙竹筍高鮮湯' },
+      { name: '茄茄擂椒飯', lv: '6', tool: '煮鍋', stamina: '+70', ingredients: ['茄子', '稻米', '辣椒'], note: '勿送給討厭辣椒的納蕾娜／蠻蠻' },
+      { name: '辣龍蝦過海', lv: '6', tool: '煮鍋', stamina: '+90', ingredients: ['龍蝦', '辣椒', '水果'], note: '6 級高回體煮鍋菜' },
+      { name: '甜瓜花茶', lv: '6', tool: '煮鍋', stamina: '+40', ingredients: ['甜瓜', '甜瓜', '鮮花'], note: '清爽花果茶' },
+      { name: '禾夏果米釀', lv: '6', tool: '榨汁機', stamina: '+50', ingredients: ['稻米', '蘋果', '李子'], note: '蘋果與李子皆產於禾夏星嶼' },
+      { name: '塔法果一杯', lv: '6', tool: '榨汁機', stamina: '+40', ingredients: ['仙人掌果', '芒果', '牛油果'], note: '塔法-T31 區三大水果全集合！' },
+      { name: '草莓奶蛋糕', lv: '6', tool: '烤箱', stamina: '+50', ingredients: ['草莓', '小麥', '奶'], note: '基礎版草莓蛋糕' },
+      { name: '田園蔬薈披薩', lv: '6', tool: '烤箱', stamina: '+60', ingredients: ['蘑菇', '小麥', '黃瓜'], note: '素食披薩' },
+
+      // 七級菜譜
+      { name: '果蔬沙拉', lv: '7', tool: '煮鍋', stamina: '+60', ingredients: ['黃色水果', '綠色水果', '紅色水果'], note: '三色水果各 1' },
+      { name: '刺鍋海膽蒸蛋', lv: '7', tool: '煮鍋', stamina: '+70', ingredients: ['海膽', '蟹類', '蛋'], note: '紫色海膽可出萬象招牌菜' },
+      { name: '番筍紅宋湯', lv: '7', tool: '煮鍋', stamina: '+70', ingredients: ['番茄', '土豆', '竹筍'], note: '經典素湯' },
+      { name: '夢幻錦繡香蔬宴', lv: '7', tool: '煮鍋', stamina: '+120', ingredients: ['蔬菜', '竹筍', '鮮花'], note: '高階夢幻素宴' },
+      { name: '夢幻雙色升魚筵', lv: '7', tool: '煮鍋', stamina: '+140', ingredients: ['淡水魚', '綠色蔬菜', '紅色蔬菜'], note: '超高回體宴席魚菜' },
+      { name: '夢幻三仙過海魚', lv: '7', tool: '煮鍋', stamina: '+130', ingredients: ['海魚', '蘑菇', '番茄'], note: '需使用海魚' },
+      { name: '美味海風披薩', lv: '7', tool: '烤箱', stamina: '+110', ingredients: ['小麥', '海鮮', '蔬菜'], note: '高回體披薩' },
+      { name: '蒜香流心奶麵包', lv: '7', tool: '烤箱', stamina: '+50', ingredients: ['大蒜', '穀物', '奶'], note: '大蒜可種植或去禾夏「識蒜之嶼」採' },
+      { name: '水果烤蝦拼盤', lv: '7', tool: '烤箱', stamina: '+120', ingredients: ['蝦類', '蝦類', '水果'], note: '高價值烤箱拼盤' },
+      { name: '夢幻奇蹟蒜龍蝦', lv: '7', tool: '烤箱', stamina: '+140', ingredients: ['龍蝦', '大蒜', '蔬菜', '貝類'], note: '7 級頂級海味烤物' },
+
+      // 八級菜譜
+      { name: '多彩流彩撈飯', lv: '8', tool: '煮鍋', stamina: '+110', ingredients: ['穀物', '黃色水果', '綠色水果', '紅色水果'], note: '穀物＋三色水果' },
+      { name: '夢幻鮮風龍蝦鍋', lv: '8', tool: '煮鍋', stamina: '+120', ingredients: ['龍蝦', '淡水魚', '貝類', '蘑菇'], note: '四鮮合鍋' },
+      { name: '年糕蔬菇麵', lv: '8', tool: '煮鍋', stamina: '+80', ingredients: ['稻米', '小麥', '蘑菇', '蔬菜'], note: '米麥雙主食' },
+      { name: '夢幻海岸蝦魚筵', lv: '8', tool: '煮鍋', stamina: '+170', ingredients: ['蝦類', '魚類', '蔬菜', '蘑菇'], note: '超高回體宴席' },
+      { name: '夢幻海貝海鮮燴', lv: '8', tool: '煮鍋', stamina: '+170', ingredients: ['貝類', '龍蝦', '蘑菇', '蟹類'], note: '頂級海味燴菜' },
+      { name: '外婆菜飯', lv: '8', tool: '煮鍋', stamina: '+160', ingredients: ['穀物', '胡蘿蔔', '番茄', '卷心菜'], note: '⭐ 雲果的最愛料理！' },
+      { name: '夢幻魚鮮壽司', lv: '8', tool: '煮鍋', stamina: '+180', ingredients: ['魚類', '蔬菜', '稻米', '稻米'], note: '全遊戲數一數二高體力料理！' },
+      { name: '三色果米糕', lv: '8', tool: '烤箱', stamina: '+100', ingredients: ['稻米', '黃色水果', '綠色水果', '紅色水果'], note: '三色水果烘焙' },
+      { name: '三色蔬焗飯', lv: '8', tool: '烤箱', stamina: '+110', ingredients: ['穀物', '黃色蔬菜', '綠色蔬菜', '紅色蔬菜'], note: '三色蔬菜焗飯' },
+      { name: '時蔬燒烤派對', lv: '8', tool: '烤箱', stamina: '+100', ingredients: ['番茄', '土豆', '胡蘿蔔', '黃瓜'], note: '四種固定蔬菜燒烤' },
+
+      // 九級菜譜
+      { name: '夢幻金玉滿堂飯', lv: '9', tool: '煮鍋', stamina: '+150', ingredients: ['稻米', '蔬菜', '蛋', '肉'], note: '金色稻米可出頂級宴客菜' },
+      { name: '夢幻番茄湯汁麵', lv: '9', tool: '煮鍋', stamina: '+150', ingredients: ['番茄', '大蒜', '小麥', '奶'], note: '濃郁番茄奶麵' },
+      { name: '夢幻草莓奶蛋糕', lv: '9', tool: '烤箱', stamina: '+130', ingredients: ['草莓', '小麥', '奶', '奶'], note: '金色草莓版本收益極高（也可搭蛋奶）' },
+      { name: '夢幻星莓漫遊派', lv: '9', tool: '烤箱', stamina: '+170', ingredients: ['藍莓', '小麥', '貝類', '魚類'], note: '藍莓可去禾夏 H84「莓果之嶼」或種植' },
+      { name: '什錦砂鍋／什錦飲／什錦燒烤', lv: '9', tool: '煮鍋', stamina: '+45~110', ingredients: ['素菜/葷菜', '素菜/葷菜'], note: '分家常/珍稀/夢幻三檔，自由搭配失敗亦可能出什錦' },
+
+      // 宴客／進階變異食材菜譜（紫金作物專用）
+      { name: '夢幻全家福塔可', lv: '宴客', tool: '煮鍋', stamina: '宴客級', ingredients: ['蝦類', '肉', '蔬菜', '金色玉米'], note: '需金色變異玉米' },
+      { name: '夢幻卷心仙春卷', lv: '宴客', tool: '煮鍋', stamina: '宴客級', ingredients: ['肉', '肉', '蔬菜', '金色卷心菜'], note: '需金色變異卷心菜' },
+      { name: '夢幻熗爆辣鮮飯', lv: '宴客', tool: '煮鍋', stamina: '宴客級', ingredients: ['海鮮', '蔬菜', '稻米', '金色辣椒'], note: '需金色變異辣椒' },
+      { name: '夢幻胡蘿蔔濃湯', lv: '宴客', tool: '煮鍋', stamina: '宴客級', ingredients: ['土豆', '番茄', '肉', '金色胡蘿蔔'], note: '需金色變異胡蘿蔔' },
+      { name: '夢幻舒身沙拉', lv: '宴客', tool: '煮鍋', stamina: '宴客級', ingredients: ['辣椒', '蝦類', '蛋', '金色黃瓜'], note: '需金色變異黃瓜' },
+      { name: '夢幻茄鯗丸子宴', lv: '宴客', tool: '煮鍋', stamina: '宴客級', ingredients: ['肉', '蘑菇', '竹筍', '金色茄子'], note: '需金色變異茄子' },
+      { name: '夢幻蒜辣蟹肉煲', lv: '宴客', tool: '煮鍋', stamina: '宴客級', ingredients: ['大蒜', '辣椒', '肉', '金色蟹'], note: '需金色品質蟹類' },
+      { name: '夢幻流心火蛋糕', lv: '宴客', tool: '烤箱', stamina: '宴客級', ingredients: ['小麥', '奶', '蛋', '金色火龍果'], note: '需金色火龍果' },
+      { name: '莎莎醬辣卷餅', lv: '宴客', tool: '煮鍋', stamina: '招牌級', ingredients: ['紫色辣椒', '肉', '穀物'], note: '紫色變異作物招牌菜' },
+      { name: '無限卷心暖湯鍋', lv: '宴客', tool: '煮鍋', stamina: '招牌級', ingredients: ['紫色卷心菜', '肉', '大蒜'], note: '紫色變異作物招牌菜' },
+      { name: '菠蘿燴飯', lv: '宴客', tool: '煮鍋', stamina: '招牌級', ingredients: ['紫色菠蘿', '穀物'], note: '紫色變異菠蘿配方' },
+      { name: '蔬山土豆泥', lv: '宴客', tool: '煮鍋', stamina: '招牌級', ingredients: ['紫色土豆', '蔬菜'], note: '紫色變異土豆配方' },
+      { name: '莓果拌拌碗', lv: '宴客', tool: '煮鍋', stamina: '甜點級', ingredients: ['火龍果', '藍莓', '奶'], note: '塔法＋沐雪水果跨界甜點' },
+      { name: '肉餅蒸蛋', lv: '宴客', tool: '煮鍋', stamina: '家常級', ingredients: ['肉', '蛋'], note: '簡單純葷菜譜' },
+      { name: '鮮果叻沙海鮮', lv: '宴客', tool: '煮鍋', stamina: '家常級', ingredients: ['水果', '海鮮'], note: '南洋風味炒菜' },
+    ];
+
+    // 基礎材料與 17 類作物來源指南
+    const MATERIAL_CATEGORIES = [
+      {
+        title: '🌾 17 類農作物（蔬菜／穀物／漿果）',
+        badge: '種植＆商店種子',
+        items: ['卷心菜', '土豆', '大蒜', '小麥', '水稻/稻米', '火龍果', '玉米', '甜瓜', '番茄', '百香果', '胡蘿蔔', '茄子', '草莓', '菠蘿', '藍莓', '辣椒', '黃瓜'],
+        how: '於格連商店購買種子（可串門找好友格連補齊品項），在自家星球開墾耕地種植。',
+        tip: '🔥 異變技巧：同種作物緊鄰種植容易出「豐碩」或「果王」（會吸收周圍地塊）；間隔種植不同 1 日作物容易拿任務所需的異型／紫金變異作物！每類作物皆有 9 種變異形態。'
+      },
+      {
+        title: '🍎 樹生水果與山林特產',
+        badge: '星海星嶼採集',
+        items: ['蘋果', '李子', '竹筍', '大蒜', '藍莓', '芒果', '牛油果', '火龍果', '仙人掌果', '蘑菇'],
+        how: '搭星軌汽車去星海採集！禾夏星區產蘋果、李子、竹筍、大蒜、藍莓；塔法星區產牛油果、芒果、火龍果、仙人掌果。蘑菇可在自家與各島林地採集。',
+        tip: '🌱 看到喜歡的果樹或竹子可直接挖回自家種植（記得留 2~3 格間距才長得大），省去天天飛星海的星錨！'
+      },
+      {
+        title: '🐟 魚類＆趕海海鮮（149 種生物）',
+        badge: '垂釣＆海岸探索',
+        items: ['淡水魚（河流/湖泊）', '海魚（海邊）', '蝦類', '蟹類', '貝類', '龍蝦', '海膽', '碎貝殼'],
+        how: '河流湖泊釣「淡水魚」；海岸線釣「海魚」，退潮與沙灘趕海撿取貝類、蟹類、海膽與龍蝦。',
+        tip: '🐚 沙灘撿貝殼賣格連也能加露卡進度！首次抓到的新品種務必先捐給萬象館博士拿「萬象禮券」。'
+      },
+      {
+        title: '🥩 肉、蛋、奶＆日常雜物',
+        badge: '商店／活動／探索',
+        items: ['肉', '蛋', '奶', '雜草', '鮮花（紫羅蘭/雛菊/風鈴草/向日葵/美人蕉/小麗花/冰凌花）'],
+        how: '肉、蛋、奶可透過格連商店雜物架、洛米電視購、友鄰回禮與日常事件取得；鮮花可從各星嶼挖回自家用「6 格交叉法」雜交刷出稀有異色花。',
+        tip: '🌿 雜草千萬別賣光！至少留 50~80 個，第二天解鎖生長屬性會用到，且是「綿朵莉」的零成本最愛禮物！'
+      },
+      {
+        title: '🪵 木材、礦石與建造剛需',
+        badge: '每日必敲必採',
+        items: ['原木', '龍血木', '迎客松', '銀杏木', '杉木', '竹子', '樹膠', '石料/石塊', '金屬礦石', '流金石'],
+        how: '自家星球每日刷新 3 顆石頭必敲；龍血樹（塔法望洋/陶罐之嶼）、銀杏樹（禾夏 H83 金秋麥浪之嶼）、迎客松（禾夏 H84 鏡泊之嶼）皆可透過星海旅行取得。',
+        tip: '⛏️ 樹膠在各星嶼敲樹都會通用掉落，做進階傢俬需求量大，看到樹膠一定要全撿。'
+      },
+      {
+        title: '❄️ 季節與特殊收集物',
+        badge: '沐雪季＆星海',
+        items: ['冰晶', '飛流星', '地流星', '漂流流星', '昆蟲／甲蟲／獨角仙／蝴蝶', '卷軸'],
+        how: '冬季每天清掃自家「小雪堆」獲冰晶；每天捕捉 3 顆天上「飛流星」＋撿沙灘「地流星」；星嶼草叢與樹幹捉獨角仙（伊佐奇最愛）與蝴蝶（幻雪喜歡）。',
+        tip: '🦋 高星級昆蟲一樣先捐萬象館湊收藏獎勵，多餘低星重複蟲再賣格連換碎錢！'
+      }
+    ];
+
+    // 星海旅行・星嶼產出全資料 (3大星區共36座星嶼)
+    const ISLANDS = [
+      // 塔法-T31區
+      { region: '塔法-T31區', name: '港岸之嶼', items: ['牛油果樹', '紫羅兰', '牛油果', '樹膠', '石塊'] },
+      { region: '塔法-T31區', name: '火龍果鄉之嶼', items: ['牛油果樹', '美人蕉', '火龍果', '樹膠', '芒果樹', '向日葵', '綠植', '石塊'] },
+      { region: '塔法-T31區', name: '望洋之嶼', items: ['龍血樹', '雛菊', '樹膠', '卷軸', '石塊'] },
+      { region: '塔法-T31區', name: '礦谷之嶼', items: ['芒果樹', '雛菊', '芒果', '樹膠', '石塊'] },
+      { region: '塔法-T31區', name: '步梯向陽之嶼', items: ['芒果樹', '紫羅蘭', '芒果', '樹膠', '牛油果樹', '牛油果', '石塊'] },
+      { region: '塔法-T31區', name: '夜市之嶼', items: ['牛油果樹', '美人蕉', '牛油果', '樹膠', '石塊'] },
+      { region: '塔法-T31區', name: '陶罐之嶼', items: ['牛油果樹', '雛菊', '牛油果', '樹膠', '龍血樹', '向日葵', '石塊'] },
+      { region: '塔法-T31區', name: '流瀑之嶼', items: ['芒果樹', '美人蕉', '芒果', '樹膠', '向日葵', '石塊'] },
+      { region: '塔法-T31區', name: '灰崖藍洞之嶼', items: ['牛油果樹', '紫羅蘭', '牛油果', '樹膠', '石塊'] },
+      { region: '塔法-T31區', name: '柵欄小圈之嶼', items: ['芒果樹', '向日葵', '芒果', '樹膠', '牛油果樹', '牛油果', '石塊'] },
+      { region: '塔法-T31區', name: '仙人忘星之嶼', items: ['仙人掌', '美人蕉', '仙人掌果', '樹膠', '石塊'] },
+      { region: '塔法-T31區', name: '陶罐花池之嶼', items: ['牛油果樹', '紫羅蘭', '雛菊', '向日葵', '牛油果', '美人蕉', '樹膠', '石塊'] },
+
+      // 禾夏-H83區
+      { region: '禾夏-H83區', name: '海岸小憩之嶼', items: ['蘋果樹', '紫羅蘭', '蘋果', '樹膠', '石塊'] },
+      { region: '禾夏-H83區', name: '海濱之嶼', items: ['蘋果樹', '風鈴草', '蘋果', '樹膠', '雛菊', '石塊'] },
+      { region: '禾夏-H83區', name: '屏水小聚之嶼', items: ['蘋果樹', '風鈴草', '蘋果', '樹膠', '雛菊', '石塊'] },
+      { region: '禾夏-H83區', name: '轉角湖心露嶼', items: ['蘋果樹', '風鈴草', '蘋果', '樹膠', '雛菊', '石塊'] },
+      { region: '禾夏-H83區', name: '金秋麥浪之嶼', items: ['銀杏樹', '向日葵', '樹膠', '原木', '石塊'] },
+      { region: '禾夏-H83區', name: '迷途小屋之嶼', items: ['蘋果樹', '李樹', '風鈴草', '樹膠', '銀杏樹', '紫羅蘭', '石塊'] },
+      { region: '禾夏-H83區', name: '篝話之嶼', items: ['蘋果樹', '風鈴草', '蘋果', '樹膠', '紫羅蘭', '石塊'] },
+      { region: '禾夏-H83區', name: '識蒜之嶼', items: ['蘋果樹', '風鈴草', '大蒜', '樹膠', '雛菊', '蘋果', '石塊'] },
+      { region: '禾夏-H83區', name: '竹夜之嶼', items: ['竹子', '風鈴草', '竹筍', '樹膠', '雛菊', '石塊'] },
+      { region: '禾夏-H83區', name: '灰礦之嶼', items: ['李樹', '風鈴草', '李子', '樹膠', '雛菊', '石塊'] },
+      { region: '禾夏-H83區', name: '花園灌木之嶼', items: ['李樹', '風鈴草', '李子', '樹膠', '雛菊', '石塊'] },
+      { region: '禾夏-H83區', name: '心海之嶼', items: ['李樹', '風鈴草', '李子', '樹膠', '小麗花', '石塊'] },
+
+      // 禾夏-H84區（沐雪季）
+      { region: '禾夏-H84區(沐雪)', name: '夜梔之嶼', items: ['蘋果樹', '小麗花', '蘋果', '樹膠', '雛菊', '石塊'] },
+      { region: '禾夏-H84區(沐雪)', name: '竹音流水之嶼', items: ['竹子', '小麗花', '竹筍', '樹膠', '雛菊', '石塊'] },
+      { region: '禾夏-H84區(沐雪)', name: '夜影艇風之嶼', items: ['蘋果樹', '小麗花', '蘋果', '樹膠', '雛菊', '石塊'] },
+      { region: '禾夏-H84區(沐雪)', name: '夜泊之嶼', items: ['李樹', '小麗花', '李子', '樹膠', '石塊'] },
+      { region: '禾夏-H84區(沐雪)', name: '礦山之嶼', items: ['杉樹', '紫羅蘭', '樹膠', '原木', '石塊'] },
+      { region: '禾夏-H84區(沐雪)', name: '橋棧迷踪露嶼', items: ['蘋果樹', '雛菊', '蘋果', '樹膠', '小麗花', '石塊'] },
+      { region: '禾夏-H84區(沐雪)', name: '流水湖心之嶼', items: ['李樹', '雛菊', '蘋果', '樹膠', '小麗花', '石塊'] },
+      { region: '禾夏-H84區(沐雪)', name: '風車小港之嶼', items: ['李樹', '小麗花', '李子', '樹膠', '蘋果樹', '蘋果', '石塊'] },
+      { region: '禾夏-H84區(沐雪)', name: '鏡泊之嶼', items: ['迎客松', '雛菊', '樹膠', '原木', '石塊'] },
+      { region: '禾夏-H84區(沐雪)', name: '莓果之嶼', items: ['李樹', '雛菊', '李子', '樹膠', '小麗花', '藍莓', '石塊'] },
+      { region: '禾夏-H84區(沐雪)', name: '遊園之嶼', items: ['李樹', '雛菊', '李子', '樹膠', '小麗花', '石塊'] },
+      { region: '禾夏-H84區(沐雪)', name: '峽灣之嶼', items: ['蘋果樹', '雛菊', '蘋果', '樹膠', '紫羅蘭', '石塊'] }
+    ];
+
+    // 傢俬與創想卡（藍圖）獲取全途徑
+    const FURNITURE_SOURCES = [
+      {
+        icon: '🌠',
+        title: '每日飛流星隨機掉落',
+        cost: '免費（每日 3 顆）',
+        desc: '天空每天刷新 3 顆飛流星，捕捉後直接開出成品傢俬、傢俬「創想卡（藍圖）」、菜譜與碎石，零門檻必做！'
+      },
+      {
+        icon: '🏪',
+        title: '格連商店＆好友跨島串門',
+        cost: '碎錢／創想卡',
+        desc: '位於星空街市，每日刷新傢俬、服飾與基礎圖紙。貨架分「直購」與「創想卡兌換」，別忘了去好友的格連商店挑對方島上的不同款式！'
+      },
+      {
+        icon: '🚙',
+        title: '星海旅行隱藏藍圖＆掃描複製',
+        cost: '星錨（探索免費拿）',
+        desc: '開星軌汽車探索地圖邊緣與隱蔽角落可撿絕版藍圖；遇到隨機「移動販賣車」可買稀有創想卡。冷知識：用「掃描儀」掃描場景特殊裝飾也有機率複製出對應藍圖！'
+      },
+      {
+        icon: '💝',
+        title: '友鄰互動、好感與印象商店',
+        cost: '好感＆足跡點數',
+        desc: '提升友鄰親密度、觸發友鄰互動事件可拿創想卡；星灣「友鄰印象」用足跡兌換角色主題傢俬與服飾；幫友鄰做「米友家裝」也能拿專屬獎勵。'
+      },
+      {
+        icon: '🎮',
+        title: '星空街市小遊戲（果凍兌換）',
+        cost: '果凍',
+        desc: '遊玩星空街市各類休閒小遊戲賺取「果凍」，可直接兌換特色傢俬、服飾與抽獎券！'
+      },
+      {
+        icon: '🏛️',
+        title: '萬象館捐贈＆小棲地升級',
+        cost: '萬象禮券／升級解鎖',
+        desc: '捐贈新生物給墨爾斯博士獲得「萬象禮券」兌換展示型與主題傢俬；提升「小棲地等級」也會直接解鎖新傢俬創想卡與星藍圖。'
+      },
+      {
+        icon: '❄️',
+        title: '沐雪季限定＆節日活動',
+        cost: '冰晶／活動代幣',
+        desc: '冬季每日清掃小雪堆存「冰晶」換冬季限定傢俬；完成沐雪季奇遇故事、致種星人的一封信等限時活動免費拿紀念傢俬。'
+      },
+      {
+        icon: '🛠️',
+        title: '工坊自製＆破舊傢俬修復',
+        cost: '木材／石料／樹膠',
+        desc: '拿到創想卡後於工坊消耗材料自製；另外在星球探索偶爾會拾獲造型獨特的「破損舊傢俬」，帶回修復即可免費擁有！'
+      },
+      {
+        icon: '⛵',
+        title: '星海喚舟（遊玩存露芽抽池）',
+        cost: '露芽（60~80/抽）',
+        desc: '公測當期「露芽星」「花野棲居」主題傢俬與套裝。透過萬象收藏、星嶼採集與開服活動都能穩定累積免費露芽！'
+      }
+    ];
+
+    // 露卡果實（星球外觀裝飾）清單
+    const LUKA_FRUITS = [
+      { name: '星紋草地', cat: '草地', effect: '草地點綴特殊星紋花紋', how: '露卡樹成長至 4 或 20 級（依分支）' },
+      { name: '星蕾草地', cat: '草地', effect: '草地點綴星蕾花紋', how: '露卡樹成長至 4 或 20 級（依分支）' },
+      { name: '朝顏草地', cat: '草地', effect: '草地裝點牽牛花紋', how: '露卡樹成長至 25 級' },
+      { name: '禾夏草地', cat: '草地', effect: '草地裝扮成禾夏風景', how: '拜訪其他星系，透過神秘贈禮獲得' },
+      { name: '塔法草地', cat: '草地', effect: '草地裝扮成塔法風景', how: '拜訪其他星系，透過神秘贈禮獲得' },
+      { name: '櫻鹽沙灘', cat: '沙灘', effect: '柔美如鹽的櫻色細沙海岸', how: '露卡樹成長至 15 級' },
+      { name: '熒石沙灘', cat: '沙灘', effect: '微光熒石點綴沙灘', how: '巴彥友鄰成長贈禮（小星球第 6 階段）' },
+      { name: '一葉竹溪', cat: '河流', effect: '河流落滿翠色竹葉', how: '雲果友鄰印象 8 級（3000 足跡）或成長第 6 階段' },
+      { name: '詠春流水', cat: '河流', effect: '河流撒下片片絳色碎花', how: '蠻蠻友鄰印象 8 級（3000 足跡）' },
+      { name: '雪泉溫泉水', cat: '河流', effect: '粉調養生雪泉溫泉河水', how: '沐雪季限定奇遇印象（完成 3 章季遇故事＋1 奇蹟星鈴）' },
+      { name: '雲霞織崖', cat: '山崖', effect: '山崖染上黃昏雲霞色彩', how: '多杰朗友鄰印象 8 級（3000 足跡）或成長第 6 階段' },
+      { name: '螢澤石崖', cat: '山崖', effect: '山崖呈現多彩螢石色澤', how: '沐雪季・熱貝爾友鄰印象 8 級（440 奇蹟足跡）' },
+      { name: '爪跡星印', cat: '天空', effect: '天空點綴可愛爪型星星', how: '伊佐奇友鄰印象 8 級（3000 足跡）或成長第 6 階段' },
+      { name: '聞聲星印', cat: '天空', effect: '天空點綴可愛耳朵星星', how: '薩飛里友鄰印象 8 級（3000 足跡）或成長第 6 階段' },
+      { name: '繪羽連星', cat: '天空', effect: '繁星繪成的羽毛星圖', how: '哈佩諾友鄰印象 8 級（3000 足跡）或成長第 6 階段' },
+      { name: '眠角落雲', cat: '天空', effect: '蓬鬆羊角玩偶形態雲朵', how: '沐雪季・綿朵莉友鄰印象 8 級（440 奇蹟足跡）' },
+      { name: '仙鶴凌云', cat: '天空', effect: '天空留下仙鶴飛過的雲影', how: '沐雪季・鶴玉友鄰印象 8 級（440 奇蹟足跡）' },
+      { name: '松塔星座', cat: '天空', effect: '松果狀閃亮星座', how: '持續澆灌露卡樹養成獲得' },
+      { name: '螢光海浪', cat: '海浪', effect: '海浪點綴溫柔藍螢光', how: '納蕾娜友鄰印象兌換／幻雪或納蕾娜成長第 6 階段' },
+      { name: '沉積龍礁', cat: '礁石', effect: '遠古夢幻色彩沉積礁石', how: '持續澆灌露卡樹養成獲得' },
+      { name: '茸茸綠礁', cat: '礁石', effect: '海邊礁石長出毛茸茸綠草', how: '緹卡友鄰印象 8 級（3000 足跡）' },
+      { name: '長晝露卡／星棲雲霞', cat: '晝夜與其他', effect: '白晝時間暫時延長／特殊星霞', how: '持續澆灌露卡樹養成獲得' }
+    ];
+
+    // 12 位友鄰完整好感與送禮一圖流資料
+    const VILLAGERS = [
+      {
+        name: '雲果',
+        galaxy: '禾夏',
+        birthday: '9月19日',
+        role: '種植家・農田',
+        bond: '同行羈絆「苗情巡視」：自動標出缺水、缺肥、生蟲的作物',
+        luka: '一葉竹溪（8級印象 / 3000足跡）',
+        favorites: ['外婆菜飯', '竹香蘋果冰', '蘋果', '竹子'],
+        likes: ['農牧裝飾', '綠色', '紅色', '肥料袋', '竹製', '神秘菜餚'],
+        dislikes: ['黑色', '塑料'],
+        budgetTip: '新手開荒首選！直接送禾夏隨處可見的「蘋果」或「竹子」就能快速衝高好感。'
+      },
+      {
+        name: '綿朵莉',
+        galaxy: '諾森',
+        birthday: '7月5日',
+        role: '玩偶設計師',
+        bond: '沐雪季人氣友鄰・手藝工藝主題',
+        luka: '眠角落雲（沐雪8級印象 / 440奇蹟足跡）',
+        favorites: ['雜草', '眠月睡袍', '雲朵小餅乾', '毛絨天空玩偶'],
+        likes: ['玩偶', '藍色', '白色', '連衣裙', '含番茄的東西', '花'],
+        dislikes: ['魚', '古典'],
+        budgetTip: '⭐ 全遊戲最高性價比！地上隨手拔的「雜草」就是她的最愛，完全零成本天天送！'
+      },
+      {
+        name: '多杰朗',
+        galaxy: '禾夏',
+        birthday: '5月2日',
+        role: '製帽師',
+        bond: '帽飾與浪漫風格主題',
+        luka: '雲霞織崖（8級印象 / 3000足跡）',
+        favorites: ['冬蟲夏草煲', '牧流雲刺繡箱'],
+        likes: ['紅色', '燒烤', '橙色', '頭戴物', '浪漫', '藤蔓', '含海鮮的東西'],
+        dislikes: ['甲蟲', '金屬'],
+        budgetTip: '烤箱隨便烤個海鮮或水果烤串（自製再+50%好感）就是超棒的禮物！'
+      },
+      {
+        name: '幻雪',
+        galaxy: '諾森',
+        birthday: '9月9日',
+        role: '天文學者',
+        bond: '星象與神秘學主題',
+        luka: '螢光海浪（成長第6階段）',
+        favorites: ['星野之境禮服裙', '碧璃水景潭', '羽筆星空書', '小雪棉花娃娃'],
+        likes: ['蝴蝶', '書架', '書桌', '連衣裙', '紫色'],
+        dislikes: ['趕海生物', '菠蘿'],
+        budgetTip: '日常抓到的重複「蝴蝶」留著送她，超省錢又好拿！千萬別送貝殼螃蟹。'
+      },
+      {
+        name: '伊佐奇',
+        galaxy: '禾夏',
+        birthday: '7月22日',
+        role: '鬥蟲訓練師',
+        bond: '甲蟲與運動主題',
+        luka: '爪跡星印（8級印象 / 3000足跡）',
+        favorites: ['獨角仙', '野趣犬屋', '黃金大兜丸雕像', '獨角仙米糕包'],
+        likes: ['甲蟲', '黃色', '街道裝飾', '運動', '木製'],
+        dislikes: ['魚', '古典'],
+        budgetTip: '平時跑圖看到樹幹上的「獨角仙」或各類甲蟲直接抓起來送他！'
+      },
+      {
+        name: '鶴玉',
+        galaxy: '禾夏',
+        birthday: '2月15日',
+        role: '溫泉館老闆',
+        bond: '沐雪季友鄰・茶道養生主題',
+        luka: '仙鶴凌雲（沐雪8級印象 / 440奇蹟足跡）',
+        favorites: ['鶴長生書法組', '地三鮮', '得閒茶爐', '迎客松種子'],
+        likes: ['白色', '黑色', '甜點', '浴缸', '水景'],
+        dislikes: ['葷菜'],
+        budgetTip: '用稻米或小麥做烤米布丁、麥烘蛋糕等素食「甜點」送給他，切記別送任何含肉/魚的葷菜！'
+      },
+      {
+        name: '納蕾娜',
+        galaxy: '帕沙',
+        birthday: '6月8日',
+        role: '海濱樂手',
+        bond: '音樂與海岸藝術主題',
+        luka: '螢光海浪（友鄰印象兌換）',
+        favorites: ['樂謠拾音演出服', '星空街風鈴', '潮間曲樂譜架', '瀾沙枕椅'],
+        likes: ['碎貝殼', '浴缸', '藍色', '藝術', '沙灘生物'],
+        dislikes: ['時鐘', '辣椒'],
+        budgetTip: '海灘隨手撿的「碎貝殼」或各種沙灘趕海生物她都喜歡，超好養！'
+      },
+      {
+        name: '蠻蠻',
+        galaxy: '禾夏',
+        birthday: '2月22日',
+        role: '武打演員',
+        bond: '武俠與功夫主題',
+        luka: '詠春流水（8級印象 / 3000足跡）',
+        favorites: ['桃林俠風木人樁', '桃林俠風梅花樁', '專業放映機'],
+        likes: ['黑色', '白色', '含水果的東西', '拖鞋'],
+        dislikes: ['淺藍循環回收箱', '辣椒'],
+        budgetTip: '煮個「馥郁瓜果茶」或「絢爛果汁」等含水果自製料理，低成本又有 +50% 加成！'
+      },
+      {
+        name: '熱貝爾',
+        galaxy: '諾森',
+        birthday: '2月9日',
+        role: '寶石小匠',
+        bond: '沐雪季友鄰・礦石與大口吃肉',
+        luka: '螢澤石崖（沐雪8級印象 / 440奇蹟足跡）',
+        favorites: ['流金石', '煎炸大塊肉'],
+        likes: ['綠色', '石製青色', '葷菜', '冰箱'],
+        dislikes: ['素菜', '古典', '塑料'],
+        budgetTip: '挖礦拿到流金石，或隨手做一份「肉餅蒸蛋／時魚湯」等葷菜給他！'
+      },
+      {
+        name: '哈佩諾',
+        galaxy: '塔法',
+        birthday: '12月7日',
+        role: '航路巡查員',
+        bond: '星海航行與科技燈飾',
+        luka: '繪羽連星（8級印象 / 3000足跡）',
+        favorites: ['泊光啟航氛圍燈', '卡拉紅汁燴肉', '泊光充能書櫃', '有電充電樁'],
+        likes: ['彩色', '燉菜', '木製', '眼鏡'],
+        dislikes: ['筆記本電腦', '玻璃'],
+        budgetTip: '送「胡蘿蔔燉肉」等燉菜料理或自製基礎木製傢俬都很划算！'
+      },
+      {
+        name: '緹卡',
+        galaxy: '塔法',
+        birthday: '8月16日',
+        role: '農學生',
+        bond: '水果培育與實驗主題',
+        luka: '茸茸綠礁（8級印象 / 3000足跡）',
+        favorites: ['牛油果', '時尚黑框護目鏡', '百果甜甜圈', '果果樂實驗箱'],
+        likes: ['毛線', '木製', '綠色', '水果', '農牧裝飾', '含水果的東西'],
+        dislikes: ['學術用品', '雜草'],
+        budgetTip: '去塔法-T31 區摘滿背包的「牛油果」回來天天送她最愛！'
+      },
+      {
+        name: '薩飛里',
+        galaxy: '塔法',
+        birthday: '8月8日',
+        role: '探險向導',
+        bond: '荒野探險與牧場風情',
+        luka: '聞聲星印（8級印象 / 3000足跡）',
+        favorites: ['拾穗麥草垛', '黃花仙人球盆栽', '手作虎斑袋', '驕陽橙運動鞋', '落日恩風滾草'],
+        likes: ['農牧裝飾', '綠色', '紅色', '肥料袋'],
+        dislikes: ['黑色', '塑料'],
+        budgetTip: '自製農牧類裝飾或綠色／紅色系手作小物，切記避開黑色與塑料物品。'
+      }
+    ];
+
+    // 全遊玩途徑獎勵總覽
+    const REWARD_PATHWAYS = [
+      {
+        id: 'rw_growth_gift',
+        cat: '常駐開服活動',
+        title: '常駐活動「種星成長禮」',
+        rewards: ['免費露芽', '傢俬套組', '開荒資源與種子', '裝飾道具'],
+        how: '公測開服後永久進行，跟隨星球建設與種星階段目標即可領取全套成長大禮。'
+      },
+      {
+        id: 'rw_seven_tea',
+        cat: '常駐開服活動',
+        title: '常駐活動「樹下七日七盞茶」',
+        rewards: ['限定服飾／配飾', '傢俬創想卡', '露芽與碎錢'],
+        how: '累計登入並完成輕鬆的七日簽到與品茶小任務，新手零門檻全拿。'
+      },
+      {
+        id: 'rw_letter_event',
+        cat: '限時／季節活動',
+        title: '限時活動「致種星人的一封信」',
+        rewards: ['紀念道具', '露芽', '限定傢俬或服飾'],
+        how: '開服期間限定（2026/12/04 ~ 2027/01/03 05:59），完成指定信件任務即可領取。'
+      },
+      {
+        id: 'rw_snow_season',
+        cat: '限時／季節活動',
+        title: '沐雪季奇遇故事＆冰晶兌換',
+        rewards: ['雪泉溫泉水（露卡果實）', '冬季限定傢俬', '奇蹟足跡', '沐雪季友鄰印象獎勵'],
+        how: '冬季每日清掃小雪堆換冰晶；完成 3 章季遇故事可用 1 奇蹟星鈴兌換「雪泉溫泉水」，與綿朵莉/鶴玉/熱貝爾累積 440 奇蹟足跡換專屬露卡果實！'
+      },
+      {
+        id: 'rw_museum',
+        cat: '圖鑑與收藏',
+        title: '萬象館生物捐贈＆萬象收藏簿',
+        rewards: ['大量露芽', '萬象禮券（兌換限定展示傢俬）', '專屬收藏稱號'],
+        how: '把首次捕獲的魚類（149種）、昆蟲、趕海生物捐給墨爾斯博士；同時累積作物、花卉、菜譜、傢俬、服飾全圖鑑進度領里程碑露芽！'
+      },
+      {
+        id: 'rw_luka_tree',
+        cat: '星球核心養成',
+        title: '露卡樹升級＆露卡瓶任務線',
+        rewards: ['耕地擴容（初始 60 格起）', '解鎖新建築／設施', '星紋草地／櫻鹽沙灘／朝顏草地等露卡果實'],
+        how: '推進主線「露卡瓶」任務並每日澆灌露卡樹提升等級（4/15/20/25 級皆有專屬地貌露卡果實）。'
+      },
+      {
+        id: 'rw_habitat',
+        cat: '星球核心養成',
+        title: '小棲地升級＆米友家裝',
+        rewards: ['全新傢俬創想卡', '星藍圖開放權限', '友鄰好感與回禮'],
+        how: '建設小棲地提升等級，並幫定居友鄰裝潢專屬小屋（米友家裝）獲得雙重回報。'
+      },
+      {
+        id: 'rw_footprints',
+        cat: '日常與成就',
+        title: '絡米足跡圈・隱藏足跡・成就系統',
+        rewards: ['海量足跡點數', '特殊通道解鎖', '成就露芽與紀念貼紙', '回歸特產種子'],
+        how: '隨心遊玩繞圈累積足跡；雨天／退潮／冷門區域探索會觸發「隱藏足跡」拿更好獎勵；於格連商店累積消費（400~18000碎錢）等成就皆可拿足跡。'
+      },
+      {
+        id: 'rw_villager_bond',
+        cat: '友鄰系統',
+        title: '友鄰親密度 1~8 級＆星灣印象',
+        rewards: ['專屬菜譜與創想卡', '專屬互動設施', '同行羈絆／阿奇寶 6 級星球羈絆', '各友鄰專屬露卡果實'],
+        how: '每日閒聊＋送禮＋委託升級親密度；並用足跡在「星灣」解鎖每位友鄰的印象樹全獎勵。'
+      },
+      {
+        id: 'rw_star_street',
+        cat: '社交與星海',
+        title: '星空街市小遊戲＆星海寄商',
+        rewards: ['果凍（兌換服飾／傢俬／抽獎券）', '高級寄售架', '跨島特產與碎錢'],
+        how: '玩星空街市小遊戲穩拿果凍；找星空街市的「菲樂」兌換更高級寄售架，上架自家特產給星海訪客購買賺碎錢。'
+      },
+      {
+        id: 'rw_meteor_gacha',
+        cat: '日常與探索',
+        title: '每日飛流星＆星海旅行掃描',
+        rewards: ['成品傢俬', '絕版隱藏創想卡', '免費露芽與漂流流星', '未知菜譜'],
+        how: '每天 3 顆飛流星＋星海旅行走地圖邊緣找隱藏藍圖，並記得用掃描儀複製場景裡的特殊飾品與服裝藍圖！'
+      },
+      {
+        id: 'rw_codes',
+        cat: '福利與喚舟',
+        title: '免費露芽規劃（星海喚舟當季好禮／上新奇物）',
+        rewards: ['「露芽星」「花野棲居」主題傢俬', '「雲搖晴空」「尋夢星河」服飾套裝'],
+        how: '當季好禮 60 露芽/抽、上新奇物 80 露芽/抽。善用官方釋出的公測福利兌換碼加上上述全部遊玩露芽來源，不課金也能抽到心儀主題套組！'
+      }
+    ];
+
+    // =========================================================================
+    // 2. 狀態管理與 LocalStorage 安全工具
+    // =========================================================================
+    const STORAGE_KEYS = {
+      DAILY: 'petit_planet_daily_v1',
+      REWARDS: 'petit_planet_rewards_v1',
+      THEME: 'petit_planet_theme_v1'
+    };
+
+    function safeLoad(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSave(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // 沙盒環境若限制 localStorage 則靜默退回記憶體狀態
+      }
+    }
+
+    let state = {
+      activeTab: 'daily',
+      dailyDone: safeLoad(STORAGE_KEYS.DAILY, {}),
+      rewardsDone: safeLoad(STORAGE_KEYS.REWARDS, {}),
+      recipeSearch: '',
+      recipeTool: 'ALL',
+      recipeLevel: 'ALL',
+      islandSearch: '',
+      islandRegion: 'ALL',
+      lukaCategory: 'ALL',
+      villagerSearch: '',
+      villagerGalaxy: 'ALL',
+      rewardCat: 'ALL'
+    };
+
+    // Toast 提示元件
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 3. 主題切換（日間暖奶油 / 星夜模式）
+    // =========================================================================
+    function initTheme() {
+      const saved = safeLoad(STORAGE_KEYS.THEME, null);
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = saved ? saved === 'dark' : prefersDark;
+      applyTheme(isDark);
+    }
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      document.querySelectorAll('.theme-icon').forEach(el => el.textContent = isDark ? '☀️' : '🌙');
+      document.querySelectorAll('.theme-label').forEach(el => el.textContent = isDark ? '日間模式' : '星夜模式');
+      safeSave(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+    }
+
+    // =========================================================================
+    // 4. 分頁渲染與切換邏輯
+    // =========================================================================
+    function renderTabs() {
+      const nav = document.getElementById('mainTabs');
+      nav.innerHTML = TABS.map(tab => {
+        const active = tab.id === state.activeTab;
+        return `
+          <button type="button" role="tab" aria-selected="${active}" data-tab="${tab.id}"
+            class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all shrink-0 ${
+              active
+                ? 'bg-star-500 text-white shadow-md shadow-star-500/25'
+                : 'bg-white dark:bg-night-800 text-slate-600 dark:text-slate-300 hover:bg-cream-100 dark:hover:bg-night-700 border border-cream-200 dark:border-night-700'
+            }">
+            <span>${tab.icon}</span>
+            <span>${tab.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      nav.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const activePanel = document.getElementById(`tab-${tabId}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+      renderTabs();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 5. 各分頁內容渲染函式
+    // =========================================================================
+
+    // --- 分頁 1：每日清單 ---
+    function renderDailyChecklist() {
+      const container = document.getElementById('dailyChecklistContainer');
+      const colorMap = {
+        emerald: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300',
+        sky: 'bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300',
+        indigo: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300',
+        amber: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
+        purple: 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300',
+        rose: 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300',
+        slate: 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300'
+      };
+
+      let doneCount = 0;
+      container.innerHTML = DAILY_TASKS.map(task => {
+        const checked = !!state.dailyDone[task.id];
+        if (checked) doneCount++;
+        return `
+          <div data-task-id="${task.id}"
+            class="daily-card cursor-pointer select-none rounded-2xl p-4 border transition-all ${
+              checked
+                ? 'bg-sage-50/80 dark:bg-emerald-950/25 border-sage-500/40 opacity-80'
+                : 'bg-white dark:bg-night-800 border-cream-200 dark:border-night-700 hover:border-star-500/50 hover:shadow-md'
+            }">
+            <div class="flex items-start gap-3">
+              <div class="mt-0.5 w-6 h-6 rounded-lg flex items-center justify-center shrink-0 border-2 transition ${
+                checked
+                  ? 'bg-sage-500 border-sage-500 text-white'
+                  : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-night-900'
+              }">
+                ${checked ? '✓' : ''}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="font-bold text-sm ${checked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-white'}">${task.title}</span>
+                  <span class="text-[11px] font-medium px-2 py-0.5 rounded-full ${colorMap[task.tagColor]}">${task.tag}</span>
+                </div>
+                <div class="text-xs font-medium text-star-600 dark:text-indigo-300 mb-1">🎁 產出：${task.reward}</div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${task.desc}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 更新進度條
+      const total = DAILY_TASKS.length;
+      const pct = Math.round((doneCount / total) * 100);
+      document.getElementById('dailyProgressText').textContent = `${doneCount} / ${total} (${pct}%)`;
+      document.getElementById('dailyProgressBar').style.width = `${pct}%`;
+
+      // 綁定點擊切換事件
+      container.querySelectorAll('.daily-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const id = card.dataset.taskId;
+          state.dailyDone[id] = !state.dailyDone[id];
+          safeSave(STORAGE_KEYS.DAILY, state.dailyDone);
+          renderDailyChecklist();
+        });
+      });
+    }
+
+    // --- 分頁 2：菜譜配方 ---
+    function renderRecipes() {
+      const grid = document.getElementById('recipeGrid');
+      const kw = state.recipeSearch.trim().toLowerCase();
+
+      const filtered = RECIPES.filter(r => {
+        if (state.recipeTool !== 'ALL' && r.tool !== state.recipeTool) return false;
+        if (state.recipeLevel !== 'ALL' && r.lv !== state.recipeLevel) return false;
+        if (kw) {
+          const hay = `${r.name} ${r.ingredients.join(' ')} ${r.note} ${r.tool}`.toLowerCase();
+          return hay.includes(kw);
+        }
+        return true;
+      });
+
+      document.getElementById('recipeCountLabel').textContent = `目前顯示 ${filtered.length} / ${RECIPES.length} 道菜譜`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400">找不到符合「${state.recipeSearch}」的菜譜，試試別的食材關鍵字吧！</div>`;
+        return;
+      }
+
+      const toolStyle = {
+        '煮鍋': 'bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300',
+        '烤箱': 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300',
+        '榨汁機': 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
+      };
+      const toolEmoji = { '煮鍋': '🍲', '烤箱': '🔥', '榨汁機': '🍹' };
+
+      grid.innerHTML = filtered.map(r => {
+        const isBanquet = r.lv === '宴客';
+        return `
+          <div class="bg-white dark:bg-night-800 rounded-2xl p-4 border border-cream-200 dark:border-night-700 hover:shadow-md transition flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <h3 class="font-bold text-base text-slate-900 dark:text-white leading-snug">${r.name}</h3>
+                <span class="shrink-0 text-xs font-bold px-2 py-0.5 rounded-lg ${
+                  isBanquet
+                    ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'
+                    : 'bg-star-100 text-star-700 dark:bg-star-700/40 dark:text-indigo-200'
+                }">${isBanquet ? '✨ 宴客/進階' : `Lv.${r.lv}`}</span>
+              </div>
+
+              <div class="flex items-center gap-2 text-xs mb-3">
+                <span class="px-2 py-0.5 rounded-full font-medium ${toolStyle[r.tool]}">${toolEmoji[r.tool]} ${r.tool}</span>
+                <span class="px-2 py-0.5 rounded-full bg-cream-100 dark:bg-night-700 text-slate-600 dark:text-slate-300 font-medium">⚡ 體力 ${r.stamina}</span>
+              </div>
+
+              <!-- 食材膠囊（點擊可跳轉搜尋材料地點） -->
+              <div class="flex flex-wrap gap-1.5 mb-2.5">
+                ${r.ingredients.map(ing => `
+                  <button type="button" data-ing="${ing}"
+                    class="ing-jump-btn px-2.5 py-1 text-xs font-medium rounded-xl bg-cream-50 hover:bg-star-100 dark:bg-night-900 dark:hover:bg-star-700/60 text-slate-700 dark:text-slate-200 border border-cream-200 dark:border-night-700 transition">
+                    + ${ing}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-cream-100 dark:border-night-700/70">
+              💡 ${r.note}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 點擊食材標籤 → 跳轉到「材料與星嶼地圖」並自動搜尋該食材
+      grid.querySelectorAll('.ing-jump-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cleanTerm = btn.dataset.ing.replace(/^(金色|紫色|紅色|綠色|黃色)/, '');
+          state.islandSearch = cleanTerm;
+          state.islandRegion = 'ALL';
+          document.getElementById('islandSearch').value = cleanTerm;
+          renderIslandRegionButtons();
+          renderIslands();
+          switchTab('materials');
+          showToast(`已為你切換至材料與星嶼地圖，搜尋「${cleanTerm}」`);
+        });
+      });
+    }
+
+    // --- 分頁 3：材料與星嶼地圖 ---
+    function renderMaterialCategories() {
+      const grid = document.getElementById('materialCategoryGrid');
+      grid.innerHTML = MATERIAL_CATEGORIES.map(c => `
+        <div class="rounded-2xl p-4 bg-cream-50 dark:bg-night-900/70 border border-cream-200 dark:border-night-700 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${c.title}</h3>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-sage-100 text-sage-600 dark:bg-emerald-900/40 dark:text-emerald-300 shrink-0">${c.badge}</span>
+            </div>
+            <div class="flex flex-wrap gap-1 mb-2.5">
+              ${c.items.map(it => `<span class="text-xs px-2 py-0.5 rounded-lg bg-white dark:bg-night-800 border border-cream-200 dark:border-night-700 text-slate-700 dark:text-slate-200">${it}</span>`).join('')}
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-2"><strong>取得途徑：</strong>${c.how}</p>
+          </div>
+          <div class="text-xs bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-200 p-2.5 rounded-xl border border-amber-200/70 dark:border-amber-800/40">
+            ${c.tip}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderIslandRegionButtons() {
+      const regions = ['ALL', '塔法-T31區', '禾夏-H83區', '禾夏-H84區(沐雪)'];
+      const container = document.getElementById('islandRegionButtons');
+      container.innerHTML = regions.map(reg => {
+        const active = state.islandRegion === reg;
+        return `
+          <button type="button" data-region="${reg}"
+            class="island-region-btn px-3 py-2 text-xs font-semibold rounded-xl transition ${
+              active
+                ? 'bg-star-500 text-white shadow-sm'
+                : 'bg-cream-100 dark:bg-night-700 text-slate-600 dark:text-slate-300 hover:bg-cream-200 dark:hover:bg-night-600'
+            }">
+            ${reg === 'ALL' ? '全部星區 (36)' : reg}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.island-region-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.islandRegion = btn.dataset.region;
+          renderIslandRegionButtons();
+          renderIslands();
+        });
+      });
+    }
+
+    function renderIslands() {
+      const grid = document.getElementById('islandGrid');
+      const kw = state.islandSearch.trim().toLowerCase();
+
+      const filtered = ISLANDS.filter(isl => {
+        if (state.islandRegion !== 'ALL' && isl.region !== state.islandRegion) return false;
+        if (kw) {
+          return `${isl.name} ${isl.region} ${isl.items.join(' ')}`.toLowerCase().includes(kw);
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 text-sm">
+          沒有星嶼直接列出「${state.islandSearch}」——若是農作物（如小麥、番茄、草莓等）請在上方「17類作物」查看種子種植，若是魚／貝殼請於河海釣魚趕海喔！
+        </div>`;
+        return;
+      }
+
+      const regionBadge = {
+        '塔法-T31區': 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300',
+        '禾夏-H83區': 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300',
+        '禾夏-H84區(沐雪)': 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300'
+      };
+
+      grid.innerHTML = filtered.map(isl => `
+        <div class="rounded-2xl p-4 bg-cream-50 dark:bg-night-900/60 border border-cream-200 dark:border-night-700 hover:border-star-500/40 transition">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">🏝️ ${isl.name}</h3>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${regionBadge[isl.region]}">${isl.region}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${isl.items.map(it => {
+              const highlight = kw && it.toLowerCase().includes(kw);
+              return `<span class="text-xs px-2 py-0.5 rounded-lg border ${
+                highlight
+                  ? 'bg-star-500 text-white border-star-500 font-bold'
+                  : 'bg-white dark:bg-night-800 text-slate-700 dark:text-slate-200 border-cream-200 dark:border-night-700'
+              }">${it}</span>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- 分頁 4：傢俬與露卡果實 ---
+    function renderFurnitureSources() {
+      const grid = document.getElementById('furnitureSourcesGrid');
+      grid.innerHTML = FURNITURE_SOURCES.map(src => `
+        <div class="rounded-2xl p-4 bg-cream-50 dark:bg-night-900/60 border border-cream-200 dark:border-night-700 hover:shadow-md transition">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">${src.icon}</span>
+              <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${src.title}</h3>
+            </div>
+          </div>
+          <div class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-star-100 text-star-700 dark:bg-star-700/40 dark:text-indigo-200 mb-2">
+            所需：${src.cost}
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${src.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderLukaFruits() {
+      const grid = document.getElementById('lukaFruitsGrid');
+      const filtered = state.lukaCategory === 'ALL'
+        ? LUKA_FRUITS
+        : LUKA_FRUITS.filter(f => f.cat === state.lukaCategory);
+
+      grid.innerHTML = filtered.map(f => `
+        <div class="rounded-2xl p-4 bg-cream-50 dark:bg-night-900/60 border border-cream-200 dark:border-night-700 flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">✨ ${f.name}</h3>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-sage-100 text-sage-600 dark:bg-emerald-900/40 dark:text-emerald-300">${f.cat}</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mb-2">${f.effect}</p>
+          </div>
+          <div class="text-xs font-medium text-star-600 dark:text-indigo-300 bg-white dark:bg-night-800 px-3 py-2 rounded-xl border border-cream-200 dark:border-night-700">
+            🔓 解鎖方式：${f.how}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- 分頁 5：友鄰好感與送禮 ---
+    function renderVillagerGalaxyBtns() {
+      const galaxies = ['ALL', '禾夏', '諾森', '塔法', '帕沙'];
+      const container = document.getElementById('villagerGalaxyBtns');
+      container.innerHTML = galaxies.map(g => {
+        const active = state.villagerGalaxy === g;
+        return `
+          <button type="button" data-galaxy="${g}"
+            class="galaxy-btn px-3 py-1.5 text-xs font-semibold rounded-xl transition ${
+              active
+                ? 'bg-rose-500 text-white shadow-sm'
+                : 'bg-cream-100 dark:bg-night-700 text-slate-600 dark:text-slate-300 hover:bg-cream-200'
+            }">
+            ${g === 'ALL' ? '全部星系 (12)' : `${g}星系`}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.galaxy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.villagerGalaxy = btn.dataset.galaxy;
+          renderVillagerGalaxyBtns();
+          renderVillagers();
+        });
+      });
+    }
+
+    function renderVillagers() {
+      const grid = document.getElementById('villagerGrid');
+      const kw = state.villagerSearch.trim().toLowerCase();
+
+      const filtered = VILLAGERS.filter(v => {
+        if (state.villagerGalaxy !== 'ALL' && v.galaxy !== state.villagerGalaxy) return false;
+        if (kw) {
+          const hay = `${v.name} ${v.galaxy} ${v.role} ${v.favorites.join(' ')} ${v.likes.join(' ')} ${v.dislikes.join(' ')} ${v.luka}`.toLowerCase();
+          return hay.includes(kw);
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400">找不到符合條件的友鄰或禮物。</div>`;
+        return;
+      }
+
+      const galaxyColors = {
+        '禾夏': 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300',
+        '諾森': 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300',
+        '塔法': 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
+        '帕沙': 'bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300'
+      };
+
+      grid.innerHTML = filtered.map(v => `
+        <div class="bg-white dark:bg-night-800 rounded-3xl p-5 border border-cream-200 dark:border-night-700 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
+          <div class="space-y-3">
+            <!-- 頭部 -->
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-lg font-bold text-slate-900 dark:text-white">${v.name}</h3>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${galaxyColors[v.galaxy]}">${v.galaxy}</span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${v.role} · 🎂 ${v.birthday}</p>
+              </div>
+            </div>
+
+            <!-- 最愛物品 -->
+            <div>
+              <div class="text-xs font-bold text-rose-600 dark:text-rose-300 mb-1">❤️ 最愛專屬物品</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${v.favorites.map(f => `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-200 border border-rose-200/70 dark:border-rose-800/60">${f}</span>`).join('')}
+              </div>
+            </div>
+
+            <!-- 高好感標籤 -->
+            <div>
+              <div class="text-xs font-bold text-emerald-600 dark:text-emerald-300 mb-1">👍 喜愛標籤／品類</div>
+              <div class="flex flex-wrap gap-1">
+                ${v.likes.map(l => `<span class="text-xs px-2 py-0.5 rounded-lg bg-sage-50 dark:bg-emerald-950/30 text-slate-700 dark:text-emerald-200 border border-sage-100 dark:border-emerald-900/50">${l}</span>`).join('')}
+              </div>
+            </div>
+
+            <!-- 避雷討厭 -->
+            <div class="flex items-center flex-wrap gap-1.5 text-xs">
+              <span class="font-bold text-slate-500 dark:text-slate-400">🚫 避雷討厭：</span>
+              ${v.dislikes.map(d => `<span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-night-900 text-slate-500 dark:text-slate-400 line-through">${d}</span>`).join('')}
+            </div>
+
+            <!-- 專屬露卡果實 -->
+            <div class="text-xs bg-star-50 dark:bg-star-700/20 text-star-700 dark:text-indigo-200 px-3 py-2 rounded-xl">
+              🌳 <strong>露卡果實：</strong>${v.luka}
+            </div>
+          </div>
+
+          <!-- 省錢衝好感小貼士 -->
+          <div class="text-xs text-amber-800 dark:text-amber-200 bg-amber-50 dark:bg-amber-950/30 p-3 rounded-2xl border border-amber-200/60 dark:border-amber-800/40">
+            💡 <strong>送禮建議：</strong>${v.budgetTip}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- 分頁 6：全遊玩途徑獎勵 ---
+    function renderRewardCategoryTabs() {
+      const cats = ['ALL', ...new Set(REWARD_PATHWAYS.map(r => r.cat))];
+      const container = document.getElementById('rewardCategoryTabs');
+      container.innerHTML = cats.map(c => {
+        const active = state.rewardCat === c;
+        return `
+          <button type="button" data-rcat="${c}"
+            class="rcat-btn px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition ${
+              active
+                ? 'bg-emerald-600 text-white shadow-sm'
+                : 'bg-white dark:bg-night-800 text-slate-600 dark:text-slate-300 border border-cream-200 dark:border-night-700 hover:bg-cream-100'
+            }">
+            ${c === 'ALL' ? '全部途徑' : c}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.rcat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.rewardCat = btn.dataset.rcat;
+          renderRewardCategoryTabs();
+          renderRewards();
+        });
+      });
+    }
+
+    function renderRewards() {
+      const grid = document.getElementById('rewardGrid');
+      const total = REWARD_PATHWAYS.length;
+      const doneTotal = REWARD_PATHWAYS.filter(r => state.rewardsDone[r.id]).length;
+      document.getElementById('rewardProgressText').textContent = `${doneTotal} / ${total}`;
+
+      const filtered = state.rewardCat === 'ALL'
+        ? REWARD_PATHWAYS
+        : REWARD_PATHWAYS.filter(r => r.cat === state.rewardCat);
+
+      grid.innerHTML = filtered.map(r => {
+        const done = !!state.rewardsDone[r.id];
+        return `
+          <div data-rw-id="${r.id}"
+            class="reward-card cursor-pointer rounded-2xl p-5 border transition-all ${
+              done
+                ? 'bg-sage-50/70 dark:bg-emerald-950/25 border-sage-500/40'
+                : 'bg-white dark:bg-night-800 border-cream-200 dark:border-night-700 hover:border-emerald-500/50 hover:shadow-md'
+            }">
+            <div class="flex items-start gap-3.5">
+              <div class="mt-0.5 w-6 h-6 rounded-lg flex items-center justify-center shrink-0 border-2 transition ${
+                done
+                  ? 'bg-emerald-500 border-emerald-500 text-white'
+                  : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-night-900'
+              }">
+                ${done ? '✓' : ''}
+              </div>
+              <div class="flex-1 min-w-0 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="font-bold text-base ${done ? 'line-through text-slate-400' : 'text-slate-900 dark:text-white'}">${r.title}</h3>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-cream-100 dark:bg-night-700 text-slate-600 dark:text-slate-300">${r.cat}</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${r.rewards.map(rw => `<span class="text-xs font-semibold px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/50">🎁 ${rw}</span>`).join('')}
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${r.how}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.reward-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const id = card.dataset.rwId;
+          state.rewardsDone[id] = !state.rewardsDone[id];
+          safeSave(STORAGE_KEYS.REWARDS, state.rewardsDone);
+          renderRewards();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. 全站跨分類即時速查功能
+    // =========================================================================
+    function handleGlobalSearch(query) {
+      const dropdown = document.getElementById('globalSearchDropdown');
+      const clearBtn = document.getElementById('clearGlobalSearch');
+      const kw = query.trim().toLowerCase();
+
+      clearBtn.classList.toggle('hidden', !kw);
+      if (!kw) {
+        dropdown.classList.add('hidden');
+        return;
+      }
+
+      const recipeHits = RECIPES.filter(r => `${r.name} ${r.ingredients.join(' ')}`.toLowerCase().includes(kw)).slice(0, 4);
+      const islandHits = ISLANDS.filter(i => `${i.name} ${i.items.join(' ')}`.toLowerCase().includes(kw)).slice(0, 4);
+      const villagerHits = VILLAGERS.filter(v => `${v.name} ${v.favorites.join(' ')} ${v.likes.join(' ')}`.toLowerCase().includes(kw)).slice(0, 4);
+      const lukaHits = LUKA_FRUITS.filter(f => `${f.name} ${f.how}`.toLowerCase().includes(kw)).slice(0, 3);
+
+      let html = '';
+
+      if (recipeHits.length) {
+        html += `<div class="px-2.5 py-1 text-[11px] font-bold text-slate-400">🍳 菜譜配方</div>`;
+        html += recipeHits.map(r => `
+          <button type="button" class="gs-item w-full text-left px-3 py-2 rounded-xl hover:bg-cream-100 dark:hover:bg-night-700 flex items-center justify-between gap-2 text-sm" data-target="recipes" data-val="${r.name}">
+            <span class="font-medium truncate">${r.name} <span class="text-xs text-slate-400">(${r.ingredients.join('+')})</span></span>
+            <span class="text-xs text-star-500 shrink-0">${r.tool}</span>
+          </button>
+        `).join('');
+      }
+
+      if (islandHits.length) {
+        html += `<div class="px-2.5 py-1 mt-1 text-[11px] font-bold text-slate-400">🏝️ 星嶼採集點</div>`;
+        html += islandHits.map(i => `
+          <button type="button" class="gs-item w-full text-left px-3 py-2 rounded-xl hover:bg-cream-100 dark:hover:bg-night-700 flex items-center justify-between gap-2 text-sm" data-target="materials" data-val="${query.trim()}">
+            <span class="font-medium truncate">${i.name}</span>
+            <span class="text-xs text-emerald-600 dark:text-emerald-300 shrink-0">${i.region}</span>
+          </button>
+        `).join('');
+      }
+
+      if (villagerHits.length) {
+        html += `<div class="px-2.5 py-1 mt-1 text-[11px] font-bold text-slate-400">💝 友鄰喜好</div>`;
+        html += villagerHits.map(v => `
+          <button type="button" class="gs-item w-full text-left px-3 py-2 rounded-xl hover:bg-cream-100 dark:hover:bg-night-700 flex items-center justify-between gap-2 text-sm" data-target="villagers" data-val="${v.name}">
+            <span class="font-medium truncate">${v.name} <span class="text-xs text-slate-400">愛：${v.favorites.slice(0,2).join('、')}</span></span>
+            <span class="text-xs text-rose-500 shrink-0">${v.galaxy}</span>
+          </button>
+        `).join('');
+      }
+
+      if (lukaHits.length) {
+        html += `<div class="px-2.5 py-1 mt-1 text-[11px] font-bold text-slate-400">🌳 露卡果實</div>`;
+        html += lukaHits.map(f => `
+          <button type="button" class="gs-item w-full text-left px-3 py-2 rounded-xl hover:bg-cream-100 dark:hover:bg-night-700 flex items-center justify-between gap-2 text-sm" data-target="furniture" data-val="">
+            <span class="font-medium truncate">${f.name}</span>
+            <span class="text-xs text-indigo-500 shrink-0">${f.cat}</span>
+          </button>
+        `).join('');
+      }
+
+      if (!html) {
+        html = `<div class="p-4 text-center text-xs text-slate-400">找不到「${query}」相關資料，請換個關鍵字試試！</div>`;
+      }
+
+      dropdown.innerHTML = html;
+      dropdown.classList.remove('hidden');
+
+      dropdown.querySelectorAll('.gs-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.target;
+          const val = btn.dataset.val;
+          dropdown.classList.add('hidden');
+          if (target === 'recipes') {
+            state.recipeSearch = val;
+            state.recipeTool = 'ALL';
+            state.recipeLevel = 'ALL';
+            document.getElementById('recipeSearch').value = val;
+            document.getElementById('recipeToolFilter').value = 'ALL';
+            document.getElementById('recipeLevelFilter').value = 'ALL';
+            renderRecipes();
+          } else if (target === 'materials') {
+            state.islandSearch = val;
+            state.islandRegion = 'ALL';
+            document.getElementById('islandSearch').value = val;
+            renderIslandRegionButtons();
+            renderIslands();
+          } else if (target === 'villagers') {
+            state.villagerSearch = val;
+            state.villagerGalaxy = 'ALL';
+            document.getElementById('villagerSearch').value = val;
+            renderVillagerGalaxyBtns();
+            renderVillagers();
+          }
+          switchTab(target);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. 初始化與事件綁定
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+
+      // 主題切換事件
+      const toggleTheme = () => {
+        const isCurrentlyDark = document.documentElement.classList.contains('dark');
+        applyTheme(!isCurrentlyDark);
+      };
+      document.getElementById('themeToggleDesktop').addEventListener('click', toggleTheme);
+      document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme);
+
+      // 重置每日清單
+      document.getElementById('resetDailyBtn').addEventListener('click', () => {
+        state.dailyDone = {};
+        safeSave(STORAGE_KEYS.DAILY, {});
+        renderDailyChecklist();
+        showToast('✨ 已重置今日任務清單，祝種星愉快！');
+      });
+
+      // 全站搜尋事件
+      const gsInput = document.getElementById('globalSearch');
+      gsInput.addEventListener('input', e => handleGlobalSearch(e.target.value));
+      document.getElementById('clearGlobalSearch').addEventListener('click', () => {
+        gsInput.value = '';
+        handleGlobalSearch('');
+      });
+      document.addEventListener('click', e => {
+        if (!e.target.closest('#globalSearch') && !e.target.closest('#globalSearchDropdown')) {
+          document.getElementById('globalSearchDropdown').classList.add('hidden');
+        }
+      });
+
+      // 菜譜篩選事件
+      document.getElementById('recipeSearch').addEventListener('input', e => {
+        state.recipeSearch = e.target.value;
+        renderRecipes();
+      });
+      document.getElementById('recipeToolFilter').addEventListener('change', e => {
+        state.recipeTool = e.target.value;
+        renderRecipes();
+      });
+      document.getElementById('recipeLevelFilter').addEventListener('change', e => {
+        state.recipeLevel = e.target.value;
+        renderRecipes();
+      });
+
+      // 星嶼搜尋與快捷按鈕
+      document.getElementById('islandSearch').addEventListener('input', e => {
+        state.islandSearch = e.target.value;
+        renderIslands();
+      });
+      document.querySelectorAll('.quick-island-tag').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const term = btn.dataset.term;
+          state.islandSearch = term;
+          state.islandRegion = 'ALL';
+          document.getElementById('islandSearch').value = term;
+          renderIslandRegionButtons();
+          renderIslands();
+        });
+      });
+
+      // 露卡果實分類篩選
+      document.getElementById('lukaCategoryFilter').addEventListener('change', e => {
+        state.lukaCategory = e.target.value;
+        renderLukaFruits();
+      });
+
+      // 友鄰搜尋
+      document.getElementById('villagerSearch').addEventListener('input', e => {
+        state.villagerSearch = e.target.value;
+        renderVillagers();
+      });
+
+      // 首次完整渲染所有分頁內容
+      renderTabs();
+      renderDailyChecklist();
+      renderRecipes();
+      renderMaterialCategories();
+      renderIslandRegionButtons();
+      renderIslands();
+      renderFurnitureSources();
+      renderLukaFruits();
+      renderVillagerGalaxyBtns();
+      renderVillagers();
+      renderRewardCategoryTabs();
+      renderRewards();
+    });
+  </script>
+</body>
+</html>
